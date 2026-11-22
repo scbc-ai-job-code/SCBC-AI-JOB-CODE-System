@@ -1,0 +1,11 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf %}
+{% block title %}New registration{% endblock %}
+{% block content %}
+<h2>New company registration</h2><p>Choose the service that matches the company you want to register. You can save a draft at every step.</p>
+<form method="post">{{ csrf() }}
+<div class="grid g2">{% for s in services %}
+<label class="glass" style="cursor:pointer"><div class="row between"><h3>{{ s.name }}</h3><input type="radio" name="service_id" value="{{ s.id }}" required style="width:auto"></div><p>{{ s.description }}</p><div class="price">{{ s.price|money(s.currency) }}</div></label>
+{% else %}<p>No services are available right now.</p>{% endfor %}</div>
+<br><button class="btn btn-gold" type="submit">Create draft application</button></form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge %}
+{% block title %}Staff dashboard{% endblock %}
+{% block content %}
+<h2>Staff dashboard</h2>
+<div class="grid g4">
+  <div class="glass"><div class="stat">{{ total }}<small>Assigned applications</small></div></div>
+  <div class="glass"><div class="stat">{{ counts.get('Submitted', 0) + counts.get('Under Review', 0) }}<small>To review</small></div></div>
+  <div class="glass"><div class="stat">{{ counts.get('Action Required', 0) + counts.get('Documents Pending', 0) + counts.get('Resubmission Required', 0) }}<small>Waiting on customer</small></div></div>
+  <div class="glass"><div class="stat">{{ pending_docs }}<small>Documents to verify</small></div></div>
+</div>
+<div class="glass" style="margin-top:1rem"><h3>Recently updated</h3><div class="table-wrap"><table><thead><tr><th>Ref</th><th>Company</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in recent %}<tr><td>{{ a.reference_no }}</td><td>{{ a.display_name }}</td><td>{{ badge(a.status) }}</td><td><a class="btn btn-sm" href="{{ url_for('staff.review', app_id=a.id) }}">Review</a></td></tr>
+{% else %}<tr><td colspan="4">No applications are assigned to you yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

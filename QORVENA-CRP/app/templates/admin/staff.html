@@ -1,0 +1,19 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf %}
+{% block title %}Staff management{% endblock %}
+{% block content %}
+<h2>Staff management</h2>
+<div class="grid g2">
+<div class="glass"><h3>Team</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active cases</th><th></th></tr></thead><tbody>
+{% for m in members %}<tr><td>{{ m.full_name }}</td><td>{{ m.email }}</td><td>{{ m.role_name }}</td><td>{{ loads.get(m.id, 0) }}</td>
+<td>{% if m.id != current_user.id %}<form method="post" action="{{ url_for('admin.toggle_user', user_id=m.id) }}" data-confirm="Change this account's access?">{{ csrf() }}<button class="btn btn-sm" type="submit">{{ 'Disable' if m.is_enabled else 'Enable' }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="glass"><h3>Add team member</h3>
+{% for e in errors %}<p class="err">{{ e }}</p>{% endfor %}
+<form method="post" novalidate>{{ csrf() }}
+<div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" required maxlength="120" value="{{ request.form.get('full_name', '') }}"></div>
+<div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required maxlength="190" value="{{ request.form.get('email', '') }}"></div>
+<div class="field"><label for="role">Role</label><select id="role" name="role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div>
+<div class="field"><label for="department">Department</label><input id="department" name="department" maxlength="80"></div>
+<div class="field"><label for="password">Temporary password</label><input id="password" type="password" name="password" required autocomplete="new-password"><small>Min 10 characters with letters and numbers. Share it securely and ask them to change it.</small></div>
+<button class="btn btn-gold" type="submit">Create account</button></form></div></div>
+{% endblock %}

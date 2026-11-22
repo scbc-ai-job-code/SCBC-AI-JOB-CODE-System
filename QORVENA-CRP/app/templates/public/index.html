@@ -1,0 +1,56 @@
+{% extends 'public_base.html' %}
+{% block title %}Register your company online{% endblock %}
+{% block content %}
+<div class="container hero2 reveal">
+  <div>
+    <p class="eyebrow">{{ site_name }}</p>
+    <h1>Register your company online, <span>clearly and securely</span></h1>
+    <p class="lead">Prepare your application step by step, upload documents privately, pay, and follow every stage from draft to final outcome.</p>
+    <div class="row">
+      {% if current_user.is_authenticated %}
+        <a class="btn btn-gold" href="{{ url_for('registration.start') if current_user.is_customer else url_for('auth.profile') }}">Open your account</a>
+      {% else %}
+        <a class="btn btn-gold" href="{{ url_for('auth.register') }}">Start registration</a>
+        <a class="btn" href="{{ url_for('auth.login') }}">Login</a>
+      {% endif %}
+      <a class="btn" href="{{ url_for('main.payment') }}">View payment</a>
+    </div>
+    <div class="trust"><span>10-step guided form</span><span>Save drafts anytime</span><span>Private document storage</span><span>Status history &amp; alerts</span></div>
+  </div>
+  <div class="glass preview" aria-label="Sample preview of application tracking">
+    <p class="tag">Sample preview &middot; application tracking</p>
+    <h3>Example Company (Pvt) Ltd</h3>
+    <div class="pv-row"><span class="dot done"></span>Draft created</div>
+    <div class="pv-row"><span class="dot done"></span>Submitted</div>
+    <div class="pv-row"><span class="dot now"></span>Under review</div>
+    <div class="pv-row"><span class="dot"></span>Submitted to the authority</div>
+    <div class="pv-row"><span class="dot"></span>Outcome recorded</div>
+    <p class="muted" style="margin:.8rem 0 0;font-size:.8rem">Illustration only. Your real progress appears in your account.</p>
+  </div>
+</div>
+
+<section><div class="container">
+  <div class="section-head"><p class="eyebrow">Why use it</p><h2>Everything in one organised place</h2></div>
+  <div class="grid g4">
+    <div class="glass"><div class="card-icon">1</div><h3>Guided application</h3><p>Company details, directors, shareholders, secretary, beneficial owners and office address.</p></div>
+    <div class="glass"><div class="card-icon">2</div><h3>Secure documents</h3><p>Files are stored privately and checked on upload. Only you and assigned staff can open them.</p></div>
+    <div class="glass"><div class="card-icon">3</div><h3>Staff review</h3><p>Our team checks your details and documents and tells you exactly what to fix.</p></div>
+    <div class="glass"><div class="card-icon">4</div><h3>Clear tracking</h3><p>Every status change is recorded with notes, and you are notified in your account.</p></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="section-head"><p class="eyebrow">How it works</p><h2>Three simple stages</h2></div>
+  <div class="grid g3">
+    <div class="glass"><div class="step-no">1</div><h3>Create your account</h3><p>Register as a customer and start a new application from your dashboard.</p></div>
+    <div class="glass"><div class="step-no">2</div><h3>Complete and upload</h3><p>Fill in each step, upload the required documents, and review before you submit.</p></div>
+    <div class="glass"><div class="step-no">3</div><h3>Submit and follow</h3><p>We review and process your application. You can follow progress at any time.</p></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="glass cta"><h2>Ready to begin?</h2><p>Create an account and start your application in minutes.</p>
+    <a class="btn btn-gold" href="{{ url_for('auth.register') if not current_user.is_authenticated else url_for('main.payment') }}">{{ 'Get started' if not current_user.is_authenticated else 'View payment' }}</a></div>
+  <div class="notice" style="margin-top:1rem">{{ site_name }} is an independent private service. It is not a government website or system. Approval and any official certificate come only from the relevant authority.</div>
+</div></section>
+{% endblock %}

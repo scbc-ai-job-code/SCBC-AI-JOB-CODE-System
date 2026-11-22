@@ -1,0 +1,40 @@
+{% extends 'public_base.html' %}
+{% from 'partials/_macros.html' import csrf %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="container login-wrap">
+  <aside class="login-aside glass">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="">
+    <h2>{{ site_name }}</h2>
+    <p>Prepare, submit and track your company registration in one place.</p>
+    <ul><li>Save drafts and continue later</li><li>Private, secure document storage</li><li>Live application tracking</li></ul>
+    <small class="muted">A private service platform, not a government system.</small>
+  </aside>
+  <div class="login-card glass">
+    <h1>Welcome back</h1>
+    <p>Login to your {{ site_name }} account.</p>
+    <form method="post" novalidate>
+      {{ csrf() }}
+      <div class="field {% if form.email.errors %}has-error{% endif %}">
+        <label for="email">Email</label>
+        {{ form.email(placeholder='you@example.com', autocomplete='username', autofocus=true) }}
+        {% for e in form.email.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      </div>
+      <div class="field {% if form.password.errors %}has-error{% endif %}">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          {{ form.password(placeholder='Enter your password', autocomplete='current-password') }}
+          <button type="button" class="pw-toggle" data-toggle-password="#password" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        {% for e in form.password.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      </div>
+      <div class="login-meta">
+        <label class="check">{{ form.remember() }} {{ form.remember.label.text }}</label>
+        <a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a>
+      </div>
+      <button class="btn btn-gold btn-block" type="submit">Login</button>
+    </form>
+    <p class="login-foot">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

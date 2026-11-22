@@ -1,0 +1,26 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, pay_action %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row between"><div><h2>Welcome, {{ current_user.full_name.split(' ')[0] }}</h2><p>Here is where your company registrations stand.</p></div>
+<a class="btn btn-gold" href="{{ url_for('registration.start') }}">+ New registration</a></div>
+<div class="grid g4">
+  <div class="glass"><div class="stat">{{ total }}<small>Total applications</small></div></div>
+  <div class="glass"><div class="stat">{{ counts.get('Draft', 0) }}<small>Drafts</small></div></div>
+  <div class="glass"><div class="stat">{{ (counts.get('Submitted', 0) + counts.get('Under Review', 0) + counts.get('Submitted to DRC / e-ROC', 0)) }}<small>In progress</small></div></div>
+  <div class="glass"><div class="stat">{{ (counts.get('Officially Approved', 0) + counts.get('Completed', 0)) }}<small>Approved / completed</small></div></div>
+</div>
+{% if attention %}<div class="notice" style="margin-top:1rem"><strong>Needs your attention:</strong>
+  {% for a in attention %}<div><a href="{{ url_for('tracking.view', app_id=a.id) }}">{{ a.reference_no }} - {{ a.display_name }}</a> ({{ a.status }})</div>{% endfor %}</div>{% endif %}
+{% if unpaid %}<div class="notice"><strong>Payments:</strong>
+  {% for i in unpaid %}<div class="row" style="margin:.4rem 0"><span>{{ i.application.reference_no }} - {{ i.amount|money(i.currency) }}</span>{{ pay_action(i.application) }}</div>{% endfor %}</div>{% endif %}
+<div class="grid g2" style="margin-top:1rem">
+  <div class="glass"><h3>Recent applications</h3>
+    {% if recent %}<div class="table-wrap"><table><thead><tr><th>Ref</th><th>Company</th><th>Status</th></tr></thead><tbody>
+    {% for a in recent %}<tr><td><a href="{{ url_for('tracking.view', app_id=a.id) }}">{{ a.reference_no }}</a></td><td>{{ a.display_name }}</td><td>{{ badge(a.status) }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>No applications yet. Start your first registration.</p>{% endif %}</div>
+  <div class="glass"><h3>Latest notifications</h3>
+    {% for n in notes %}<p><strong>{{ n.title }}</strong><br><small>{{ n.created_at|dt }}</small></p>{% else %}<p>You're all caught up.</p>{% endfor %}
+    <a href="{{ url_for('notifications.list') }}">View all</a></div>
+</div>
+{% endblock %}

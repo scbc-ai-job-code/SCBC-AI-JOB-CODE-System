@@ -1,0 +1,11 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, render_pager %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h2>Document management</h2>
+<div class="glass"><form method="get" class="row"><select name="status" aria-label="Status"><option value="">All</option>{% for s in ['Pending','Approved','Rejected','Replaced'] %}<option {% if s == selected %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-sm" type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Application</th><th>Type</th><th>File</th><th>Size</th><th>Status</th><th>Uploaded</th><th></th></tr></thead><tbody>
+{% for d in pager.items %}<tr><td>{{ d.application.reference_no }}</td><td>{{ d.doc_type }}</td><td>{{ d.original_filename }}</td><td>{{ (d.size_bytes / 1024)|round(1) }} KB</td><td>{{ badge(d.status) }}</td><td>{{ d.created_at|dt }}</td><td><a class="btn btn-sm" href="{{ url_for('documents.preview', doc_id=d.id) }}">Preview</a> <a class="btn btn-sm" href="{{ url_for('staff.review', app_id=d.application_id) }}">Review</a></td></tr>
+{% else %}<tr><td colspan="7">No documents.</td></tr>{% endfor %}</tbody></table></div>
+{{ render_pager(pager, 'admin.documents', status=selected) }}</div>
+{% endblock %}

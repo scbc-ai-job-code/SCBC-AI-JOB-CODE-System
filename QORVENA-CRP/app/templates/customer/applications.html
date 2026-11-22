@@ -1,0 +1,15 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, csrf, pay_action %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<div class="row between"><h2>My Applications</h2><a class="btn btn-gold" href="{{ url_for('registration.start') }}">+ New registration</a></div>
+<div class="glass">
+<div class="row">
+  <form method="get" class="row"><select name="status" aria-label="Filter by status"><option value="">All statuses</option>{% for s in statuses %}<option {% if s == selected %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn btn-sm" type="submit">Filter</button></form>
+  <form method="post" action="{{ url_for('tracking.lookup') }}" class="row right">{{ csrf() }}<input name="reference" placeholder="Reference e.g. QRV-2026-123456" aria-label="Reference number" maxlength="30"><button class="btn btn-sm" type="submit">Track</button></form>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Company</th><th>Service</th><th>Status</th><th>Updated</th><th>Next step</th><th>Payment</th><th></th></tr></thead><tbody>
+{% for a in applications %}<tr><td>{{ a.reference_no }}</td><td>{{ a.display_name }}</td><td>{{ a.service.name }}</td><td>{{ badge(a.status) }}</td><td>{{ a.updated_at|dt }}</td><td>{{ a.next_step }}</td><td>{% if a.status != 'Draft' %}{{ pay_action(a) }}{% else %}-{% endif %}</td>
+<td class="row">{% if a.is_editable %}<a class="btn btn-sm" href="{{ url_for('registration.step', app_id=a.id, n=a.current_step) }}">Continue</a>{% endif %}<a class="btn btn-sm" href="{{ url_for('tracking.view', app_id=a.id) }}">Track</a></td></tr>
+{% else %}<tr><td colspan="8">No applications found.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

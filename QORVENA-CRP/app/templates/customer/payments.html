@@ -1,0 +1,23 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, pay_action, csrf %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="flat" style="padding-top:.5rem;max-width:none">
+  <p class="eyebrow">Payments</p>
+  <h1 style="font-size:2rem">My payments</h1>
+  <p class="lead">Payment opens after an officer approves your application. When it opens, a gold <strong>Pay</strong> button appears here, a number shows next to Payments in the menu, and you get a notification. You can come back and pay at any time.</p>
+
+  <h2>What to pay</h2>
+  <div class="table-wrap"><table><thead><tr><th>Application</th><th>Company</th><th>Amount</th><th>Payment</th><th>Invoice</th></tr></thead><tbody>
+  {% for i in invoices %}<tr><td><a href="{{ url_for('tracking.view', app_id=i.application_id) }}">{{ i.application.reference_no }}</a></td><td>{{ i.application.display_name }}</td><td>{{ i.amount|money(i.currency) }}</td>
+    <td>{{ pay_action(i.application) }}<br><small class="muted">{{ i.application.next_step }}</small></td>
+    <td><a class="btn btn-sm" href="{{ url_for('reports.invoice_pdf', invoice_id=i.id) }}" target="_blank" rel="noopener">PDF</a></td></tr>
+  {% else %}<tr><td colspan="5">Nothing to pay yet. Submit an application first: <a href="{{ url_for('registration.start') }}">New registration</a>.</td></tr>{% endfor %}</tbody></table></div>
+
+  <h2>Payment history</h2>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Application</th><th>Method</th><th>Amount</th><th>Reference</th><th>Status</th></tr></thead><tbody>
+  {% for p in payments %}<tr><td>{{ p.created_at|dt }}</td><td>{{ p.application.reference_no }}</td><td>{{ p.method }}</td><td>{{ p.amount|money(p.currency) }}</td><td>{{ p.reference or '-' }}</td><td>{{ badge(p.status) }}{% if p.status in ('Rejected', 'Cancelled') and p.note %}<br><small>{{ p.note }}</small>{% endif %}
+    {% if p.status == 'Pending' %}<form method="post" action="{{ url_for('payments.cancel', payment_id=p.id) }}" class="inline" data-confirm="Cancel this payment and choose again?">{{ csrf() }}<button class="btn btn-sm btn-danger" type="submit">Cancel</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6">No payments recorded yet.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

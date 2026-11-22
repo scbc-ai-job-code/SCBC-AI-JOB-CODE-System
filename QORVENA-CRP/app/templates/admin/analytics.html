@@ -1,0 +1,18 @@
+{% extends 'portal_base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h2>Analytics</h2>
+<div class="grid g3">
+  <div class="glass"><div class="stat">{{ submitted }}<small>Submitted applications</small></div></div>
+  <div class="glass"><div class="stat">{{ approved }}<small>Approved / completed</small></div></div>
+  <div class="glass"><div class="stat">{{ approval_rate }}%<small>Approval rate</small></div></div>
+</div>
+<div class="grid g2" style="margin-top:1rem">
+  <div class="glass"><h3>New applications per month</h3>
+    {% set mx = (apps|max) if apps else 1 %}
+    {% for m in months %}<p class="row between" style="margin:.3rem 0"><span>{{ m }}</span><strong>{{ apps[loop.index0] }}</strong></p><div class="bar" style="width: {{ (100 * apps[loop.index0] / (mx or 1))|round|int }}%"></div>{% else %}<p>No data yet.</p>{% endfor %}</div>
+  <div class="glass"><h3>Verified revenue per month (LKR)</h3>
+    {% set rx = (revenue|max) if revenue else 1 %}
+    {% for m in months %}<p class="row between" style="margin:.3rem 0"><span>{{ m }}</span><strong>{{ '{:,.0f}'.format(revenue[loop.index0]) }}</strong></p><div class="bar" style="width: {{ (100 * revenue[loop.index0] / (rx or 1))|round|int }}%"></div>{% else %}<p>No data yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

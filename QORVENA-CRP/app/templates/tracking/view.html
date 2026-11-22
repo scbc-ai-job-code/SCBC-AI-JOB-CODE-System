@@ -1,0 +1,29 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, csrf, pay_action %}
+{% block title %}Track {{ application.reference_no }}{% endblock %}
+{% block content %}
+<div class="row between"><div><p class="eyebrow">{{ application.reference_no }}</p><h2>{{ application.display_name }}</h2><p>{{ application.service.name }}{% if internal %} &middot; Customer: {{ application.customer.full_name }}{% endif %}</p></div>{{ badge(application.status) }}</div>
+<div class="stages">{% for s in stages %}<div class="stage {% if stage_index is not none and loop.index0 < stage_index %}done{% elif stage_index is not none and loop.index0 == stage_index %}current{% endif %}">{{ s }}</div>{% endfor %}</div>
+{% if stage_index is none %}<div class="notice">Current status: <strong>{{ application.status }}</strong>{% if application.status == 'Rejected' %}. See the comments below for the reason.{% else %}. Please see the latest note below for what is needed.{% endif %}</div>{% endif %}
+{% if application.status == 'Officially Approved' or application.status == 'Completed' %}<div class="notice">Staff have recorded official approval from the relevant authority. Your official certificate is issued by that authority, not by Company Registration Portal.</div>{% endif %}
+{% if not internal %}<div class="notice"><strong>Next step:</strong> {{ application.next_step }}</div>{% endif %}
+<div class="row" style="margin-bottom:1rem">
+  {% if not internal and application.is_editable %}<a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=10 if application.status != 'Draft' else application.current_step) }}">{{ 'Continue draft' if application.status == 'Draft' else 'Update & resubmit' }}</a>{% endif %}
+  {% if not internal and application.status != 'Draft' %}{{ pay_action(application) }}{% endif %}
+  <a class="btn" target="_blank" rel="noopener" href="{{ url_for('reports.application_pdf', kind='summary', app_id=application.id) }}">Summary PDF</a>
+  <a class="btn" target="_blank" rel="noopener" href="{{ url_for('reports.application_pdf', kind='checklist', app_id=application.id) }}">Checklist PDF</a>
+  {% if application.status != 'Draft' %}<a class="btn" target="_blank" rel="noopener" href="{{ url_for('reports.application_pdf', kind='receipt', app_id=application.id) }}">Receipt PDF</a>{% endif %}
+  {% if internal %}<a class="btn btn-gold" href="{{ url_for('staff.review', app_id=application.id) }}">Open review</a>{% endif %}
+</div>
+{% if missing and not internal %}<div class="notice"><strong>Missing documents:</strong> {{ missing|join(', ') }}</div>{% endif %}
+<div class="grid g2">
+  <div class="glass"><h3>Status history</h3><ul class="timeline">
+    {% for h in application.history %}<li><strong>{{ h.to_status }}</strong><br><small>{{ h.created_at|dt }}{% if h.changed_by %} &middot; {{ h.changed_by.full_name }}{% endif %}</small>{% if h.comment %}<br>{{ h.comment }}{% endif %}</li>{% endfor %}</ul></div>
+  <div class="glass"><h3>Messages</h3>
+    {% for c in comments %}<p><strong>{{ c.author.full_name }}</strong> {% if not c.visible_to_customer %}<span class="badge gold">internal</span>{% endif %}<br><small>{{ c.created_at|dt }}</small><br>{{ c.body }}</p>{% else %}<p>No messages yet.</p>{% endfor %}
+    <form method="post" action="{{ url_for('tracking.comment', app_id=application.id) }}">{{ csrf() }}
+      <div class="field"><label for="body">Add a message</label><textarea id="body" name="body" rows="3" maxlength="1000" required></textarea></div>
+      {% if internal %}<label class="check"><input type="checkbox" name="internal" value="1"> Internal note (hidden from customer)</label><br>{% endif %}
+      <button class="btn btn-sm" type="submit">Post</button></form></div>
+</div>
+{% endblock %}

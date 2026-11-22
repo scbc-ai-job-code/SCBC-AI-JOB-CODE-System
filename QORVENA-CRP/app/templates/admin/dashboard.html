@@ -1,0 +1,19 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h2>Admin dashboard</h2>
+<div class="grid g4">
+  <div class="glass"><div class="stat">{{ stats.applications }}<small>Applications</small></div></div>
+  <div class="glass"><div class="stat">{{ stats.customers }}<small>Customers</small></div></div>
+  <div class="glass"><div class="stat">{{ stats.staff }}<small>Staff</small></div></div>
+  <div class="glass"><div class="stat">{{ stats.revenue|money }}<small>Verified revenue</small></div></div>
+  <div class="glass"><div class="stat">{{ unassigned }}<small>Unassigned (submitted)</small></div></div>
+  <div class="glass"><div class="stat">{{ stats.pending_payments }}<small>Payments to verify</small></div></div>
+  <div class="glass"><div class="stat">{{ stats.pending_docs }}<small>Documents pending review</small></div></div>
+</div>
+<div class="grid g2" style="margin-top:1rem">
+  <div class="glass"><h3>Applications by status</h3>{% for s in statuses %}<div class="row between"><span>{{ badge(s) }}</span><strong>{{ counts.get(s, 0) }}</strong></div>{% endfor %}</div>
+  <div class="glass"><h3>Recent activity</h3>{% for l in recent_logs %}<p><strong>{{ l.action }}</strong> {{ l.details or '' }}<br><small>{{ l.created_at|dt }} &middot; {{ l.user.full_name if l.user else 'anonymous' }}</small></p>{% else %}<p>No activity yet.</p>{% endfor %}<a href="{{ url_for('admin.audit') }}">All audit logs</a></div>
+</div>
+{% endblock %}

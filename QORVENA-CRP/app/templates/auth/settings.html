@@ -1,0 +1,9 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf, wtf %}
+{% block title %}Security settings{% endblock %}
+{% block content %}
+<h2>Security settings</h2><p>Change your password. Last sign-in: {{ current_user.last_login_at|dt }}</p>
+<div class="glass" style="max-width:520px"><form method="post" novalidate>{{ csrf() }}
+{{ wtf(form.current_password, 'current-password') }}{{ wtf(form.new_password, 'new-password') }}{{ wtf(form.confirm, 'new-password') }}
+<button class="btn btn-gold" type="submit">Change password</button></form></div>
+{% endblock %}

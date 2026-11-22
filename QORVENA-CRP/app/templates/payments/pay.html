@@ -1,0 +1,44 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf, badge %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<div class="flat" style="padding-top:.5rem">
+  <p class="eyebrow">{{ application.reference_no }}</p>
+  <h1 style="font-size:2rem">Payment</h1>
+  <div class="flow" style="margin-top:1.4rem">
+    <div><div class="n">1</div><h3>Submit Application</h3><p>Done</p></div>
+    <div class="{{ 'cur' if locked and not rejected else '' }}"><div class="n">2</div><h3>Officer Review</h3><p>{{ 'Rejected' if rejected else ('In progress' if locked else 'Approved') }}</p></div>
+    <div class="{{ 'todo' if locked else 'cur' }}"><div class="n">3</div><h3>Pay After Approval</h3><p>{{ 'Locked until approval' if locked else 'You are here' }}</p></div>
+  </div>
+
+  <div class="pay-summary">
+    <div><span class="muted">Amount due</span><div class="price">{{ invoice.amount|money(invoice.currency) }}</div></div>
+    <div><span class="muted">Invoice</span><div>{{ invoice.invoice_no }}</div></div>
+    <div><span class="muted">Service</span><div>{{ application.service.name }}</div></div>
+    <div><span class="muted">Status</span><div>{{ badge(invoice.status) }}</div></div>
+  </div>
+  <p><a class="btn btn-sm" target="_blank" rel="noopener" href="{{ url_for('reports.invoice_pdf', invoice_id=invoice.id) }}">Download invoice PDF</a></p>
+
+  <h2>Choose a payment option</h2>
+  {% if locked %}<div class="notice">{% if rejected %}This application was rejected, so payment is not available.{% else %}Payment is locked until an officer approves your application. We will notify you as soon as it opens. You can see the options below.{% endif %}</div>{% endif %}
+  {% if pending %}<div class="notice"><strong>Your payment is awaiting verification.</strong> {{ pending.method }}{% if pending.reference %} &middot; reference {{ pending.reference }}{% endif %} &middot; submitted {{ pending.created_at|dt }}. Our team will check it and mark your invoice paid. Made a mistake or want to use another option?
+    <form method="post" action="{{ url_for('payments.cancel', payment_id=pending.id) }}" class="inline" data-confirm="Cancel this payment and choose again?">{{ csrf() }}<button class="btn btn-sm btn-danger" type="submit">Cancel and pay again</button></form></div>{% endif %}
+  <form method="post" class="pay-form" data-pay-form>
+    {{ csrf() }}
+    <fieldset class="plain" {% if locked or pending %}disabled{% endif %}>
+    <div class="pick">
+      <label><input type="radio" name="method" value="Card (sandbox only)"><span class="body"><strong>Card</strong>Online card payment (not live yet)</span></label>
+      <label><input type="radio" name="method" value="Bank Transfer" checked><span class="body"><strong>Bank Transfer</strong>Pay from your bank</span></label>
+      <label><input type="radio" name="method" value="Cash at Office"><span class="body"><strong>Cash at Office</strong>Pay in person</span></label>
+    </div>
+    <p class="pay-info" data-method-info="Card (sandbox only)">Card processing is not connected in this version, so no card is charged here. This records a card payment request and our team will contact you to complete and confirm it. Enter any reference they give you, or a note such as CARD-REQUEST.</p>
+    <p class="pay-info" data-method-info="Bank Transfer">{{ bank_info }}</p>
+    <p class="pay-info" data-method-info="Cash at Office">Pay the amount at our office. A reference is not needed. Staff will mark the payment as received after they verify it.</p>
+    <div class="field" data-reference-field><label for="reference">Payment reference / slip number</label><input id="reference" name="reference" maxlength="60" autocomplete="off"></div>
+    <div class="row"><button class="btn btn-gold" type="submit">Submit payment</button></div>
+    </fieldset>
+    <p style="margin-top:1rem"><a class="btn" href="{{ url_for('customer.payments') }}">{{ 'Back to my payments' if locked else 'Pay later' }}</a></p>
+    <p class="muted">{% if locked %}We will notify you when payment opens. You will also see a Pay button on your dashboard and in the Payments menu.{% else %}Not ready now? Choose Pay later. You can return any time from <strong>Payments</strong> in the left menu, or from the gold Pay button on your dashboard and application page.{% endif %}</p>
+  </form>
+</div>
+{% endblock %}

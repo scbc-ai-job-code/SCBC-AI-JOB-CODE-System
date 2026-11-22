@@ -1,0 +1,18 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h2>Settings: services &amp; fees</h2><p>Prices below are what customers are invoiced. Change them to match your real fees.</p>
+{% for s in services %}<div class="glass" style="margin-bottom:1rem"><form method="post" class="grid g3">{{ csrf() }}<input type="hidden" name="service_id" value="{{ s.id }}">
+<div class="field"><label>Code</label><input value="{{ s.code }}" disabled></div>
+<div class="field"><label for="n{{ s.id }}">Name</label><input id="n{{ s.id }}" name="name" value="{{ s.name }}" maxlength="150" required></div>
+<div class="field"><label for="p{{ s.id }}">Price ({{ s.currency }})</label><input id="p{{ s.id }}" name="price" type="number" step="0.01" min="0" value="{{ s.price }}" required></div>
+<div class="field" style="grid-column:1/-1"><label for="d{{ s.id }}">Description</label><input id="d{{ s.id }}" name="description" value="{{ s.description or '' }}" maxlength="500"></div>
+<label class="check"><input type="checkbox" name="is_active" {% if s.is_active %}checked{% endif %}> Active</label><div><button class="btn btn-sm btn-gold" type="submit">Save</button></div></form></div>{% endfor %}
+<div class="glass"><h3>Add service</h3><form method="post" class="grid g3">{{ csrf() }}
+<div class="field"><label for="code">Code (unique)</label><input id="code" name="code" maxlength="40" required></div>
+<div class="field"><label for="name">Name</label><input id="name" name="name" maxlength="150" required></div>
+<div class="field"><label for="price">Price (LKR)</label><input id="price" name="price" type="number" step="0.01" min="0" required></div>
+<div class="field" style="grid-column:1/-1"><label for="description">Description</label><input id="description" name="description" maxlength="500"></div>
+<label class="check"><input type="checkbox" name="is_active" checked> Active</label><div><button class="btn btn-sm btn-gold" type="submit">Add service</button></div></form></div>
+{% endblock %}

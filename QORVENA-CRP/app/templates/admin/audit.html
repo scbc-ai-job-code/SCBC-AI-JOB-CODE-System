@@ -1,0 +1,11 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import render_pager %}
+{% block title %}Audit logs{% endblock %}
+{% block content %}
+<h2>Audit logs</h2>
+<div class="glass"><form method="get" class="row"><input name="action" value="{{ action }}" placeholder="Action prefix, e.g. user.login" aria-label="Action"><button class="btn btn-sm" type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr></thead><tbody>
+{% for l in pager.items %}<tr><td>{{ l.created_at|dt('%Y-%m-%d %H:%M:%S') }}</td><td>{{ l.user.email if l.user else '-' }}</td><td>{{ l.action }}</td><td>{{ l.entity_type or '' }} {{ l.entity_id or '' }}</td><td>{{ l.details or '' }}</td><td>{{ l.ip_address or '' }}</td></tr>
+{% else %}<tr><td colspan="6">No log entries.</td></tr>{% endfor %}</tbody></table></div>
+{{ render_pager(pager, 'admin.audit', action=action) }}</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="row between"><h2>Reports</h2><div class="row"><a class="btn" href="{{ url_for('reports.export_applications') }}">Applications CSV</a><a class="btn" href="{{ url_for('reports.export_payments') }}">Payments CSV</a></div></div>
+<div class="grid g3">
+  <div class="glass"><div class="stat">{{ revenue|money }}<small>Verified revenue</small></div></div>
+  <div class="glass"><div class="stat">{{ outstanding|money }}<small>Outstanding invoices</small></div></div>
+  <div class="glass"><div class="stat">{{ counts.values()|sum }}<small>Total applications</small></div></div>
+</div>
+<div class="grid g2" style="margin-top:1rem">
+  <div class="glass"><h3>By status</h3>{% for s in statuses %}<div class="row between"><span>{{ badge(s) }}</span><strong>{{ counts.get(s, 0) }}</strong></div>{% endfor %}</div>
+  <div class="glass"><h3>By service</h3>{% for name, n in by_service %}<div class="row between"><span>{{ name }}</span><strong>{{ n }}</strong></div>{% else %}<p>No data yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

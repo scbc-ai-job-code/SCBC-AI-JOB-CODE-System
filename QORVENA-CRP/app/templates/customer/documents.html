@@ -1,0 +1,17 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import badge, csrf %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h2>Documents</h2>
+{% if editable %}<div class="glass"><h3>Upload a document</h3>
+<form method="post" action="{{ url_for('documents.upload') }}" enctype="multipart/form-data" class="grid g3">{{ csrf() }}
+<div class="field"><label for="application_id">Application</label><select id="application_id" name="application_id" required>{% for a in editable %}<option value="{{ a.id }}">{{ a.reference_no }} - {{ a.display_name }}</option>{% endfor %}</select></div>
+<div class="field"><label for="doc_type">Document type</label><select id="doc_type" name="doc_type" required>{% for t in doc_types %}<option>{{ t }}</option>{% endfor %}</select></div>
+<div class="field"><label for="file">File (PDF, PNG, JPG)</label><input id="file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
+<div><button class="btn btn-gold" type="submit">Upload securely</button></div></form></div>{% endif %}
+<div class="glass" style="margin-top:1rem"><div class="table-wrap"><table><thead><tr><th>Application</th><th>Type</th><th>File</th><th>Status</th><th>Uploaded</th><th></th></tr></thead><tbody>
+{% for d in docs %}<tr><td>{{ d.application.reference_no }}</td><td>{{ d.doc_type }}</td><td>{{ d.original_filename }}</td><td>{{ badge(d.status) }}</td><td>{{ d.created_at|dt }}</td>
+<td class="row"><a class="btn btn-sm" href="{{ url_for('documents.preview', doc_id=d.id) }}">Preview</a><a class="btn btn-sm" href="{{ url_for('documents.download', doc_id=d.id) }}">Download</a>
+{% if d.is_current and d.application.is_editable %}<form method="post" action="{{ url_for('documents.replace', doc_id=d.id) }}" enctype="multipart/form-data" class="row">{{ csrf() }}<input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="width:170px"><button class="btn btn-sm" type="submit">Replace</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No documents uploaded yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

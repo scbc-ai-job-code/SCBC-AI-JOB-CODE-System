@@ -1,0 +1,46 @@
+{% from 'partials/_macros.html' import csrf %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | {{ site_name }}</title>
+  <meta name="description" content="{{ site_name }}: prepare, submit and track company registration applications in Sri Lanka. A private service, not a government system.">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/qorvena.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt=""><span class="brand-text"><strong>{{ site_name }}</strong><small>Private service platform</small></span></a>
+    {% if current_user.is_authenticated and portal %}
+      <button class="menu-btn" type="button" data-toggle="#sidebar">Menu</button>
+    {% else %}
+      <button class="menu-btn" type="button" data-toggle="#mainnav">Menu</button>
+    {% endif %}
+    <nav class="nav" id="mainnav">
+      <a href="{{ url_for('main.index') }}">Home</a><a href="{{ url_for('main.about') }}">About</a>
+      <a href="{{ url_for('main.services') }}">Services</a><a href="{{ url_for('main.payment') }}">Payment</a>
+      <a href="{{ url_for('main.resources') }}">Resources</a><a href="{{ url_for('main.faq') }}">FAQ</a>
+      <a href="{{ url_for('main.contact') }}">Contact</a>
+    </nav>
+    <div class="row right">
+      {% if current_user.is_authenticated %}
+        <a class="btn btn-sm" href="{{ url_for('notifications.list') }}">Alerts{% if unread_count %} <span class="pill">{{ unread_count }}</span>{% endif %}</a>
+        <form class="inline" method="post" action="{{ url_for('auth.logout') }}">{{ csrf() }}<button class="btn btn-sm" type="submit">Sign out</button></form>
+      {% else %}
+        <a class="btn btn-sm" href="{{ url_for('auth.login') }}">Sign in</a>
+        <a class="btn btn-gold btn-sm" href="{{ url_for('auth.register') }}">Get started</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<div class="flash-wrap" aria-live="polite">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}"><span>{{ message }}</span><button type="button" aria-label="Dismiss">&times;</button></div>{% endfor %}
+  {% endwith %}
+</div>
+{% block body %}{% endblock %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
