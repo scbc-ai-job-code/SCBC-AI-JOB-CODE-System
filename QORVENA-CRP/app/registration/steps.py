@@ -1,4 +1,3 @@
-
 """Wizard step definitions and server-side validation helpers."""
 
 import re
@@ -180,19 +179,20 @@ _PERSON = [
     Field("nic_passport", "NIC / Passport no.", "idno", True, None)
 ]
 
+_ADDRESS_FIELDS = [
+    Field("city", "City / Town", "text", True, None),
+    Field("province", "Province", "select", True, PROVINCES),
+    Field("district", "District", "select", True, DISTRICTS),
+    Field("ds_office", "Divisional Secretariat (DS) Office", "select", True, [])
+]
+
 
 PERSON_STEPS = {
     4: ("directors", Director, "Director", _PERSON + [
         Field("nationality", "Nationality", "text", True, None),
         Field("date_of_birth", "Date of birth", "date", True, None),
         Field("address", "Residential address", "text", True, None),
-
-        # NEW: Director address fields
-        Field("city", "City / Town", "text", True, None),
-        Field("province", "Province", "select", True, PROVINCES),
-        Field("district", "District", "select", True, DISTRICTS),
-        Field("ds_office", "Divisional Secretariat (DS) Office", "select", True, []),
-
+        *_ADDRESS_FIELDS,
         Field("email", "Email", "email", True, None),
         Field("phone", "Phone", "tel", True, None)
     ]),
@@ -200,12 +200,14 @@ PERSON_STEPS = {
     5: ("shareholders", Shareholder, "Shareholder", _PERSON + [
         Field("nationality", "Nationality", "text", True, None),
         Field("address", "Address", "text", True, None),
+        *_ADDRESS_FIELDS,
         Field("shares_count", "Number of shares", "int", True, None),
         Field("share_type", "Share type", "select", True, ["Ordinary", "Preference"])
     ]),
 
     6: ("secretaries", Secretary, "Secretary", _PERSON + [
         Field("address", "Address", "text", True, None),
+        *_ADDRESS_FIELDS,
         Field("email", "Email", "email", True, None),
         Field("phone", "Phone", "tel", True, None),
         Field("registration_no", "Registration no. (if a secretarial firm)", "text", False, None)

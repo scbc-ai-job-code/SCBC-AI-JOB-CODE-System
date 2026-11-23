@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -60,7 +59,6 @@
     "Vavuniya": "Vavuniya North,Vavuniya South,Vengalacheddikulam"
   };
 
-  // Get form elements
   const byId = id => document.getElementById("f_" + id);
 
   // Company name translation elements
@@ -70,7 +68,6 @@
 
   let translationTimer;
 
-  // Translate company name
   async function translate(text, lang, target) {
     if (!text.trim()) {
       target.value = "";
@@ -84,15 +81,10 @@
         "&langpair=en|" + lang;
 
       const response = await fetch(url);
-
       if (!response.ok) return;
 
       const data = await response.json();
-
-      if (
-        data.responseStatus === 200 &&
-        target.dataset.source === text
-      ) {
+      if (data.responseStatus === 200 && target.dataset.source === text) {
         target.value = data.responseData.translatedText || "";
       }
     } catch (_) {
@@ -103,12 +95,10 @@
   if (company && si && ta) {
     const run = () => {
       const value = company.value.trim();
-
       si.dataset.source = value;
       ta.dataset.source = value;
 
       clearTimeout(translationTimer);
-
       translationTimer = setTimeout(() => {
         translate(value, "si", si);
         translate(value, "ta", ta);
@@ -121,12 +111,17 @@
     company.addEventListener("blur", run);
   }
 
-  // Province, District and DS Office dropdowns
-  function setupAddressDropdowns() {
-    const district = byId("district");
-    const province = byId("province");
-    const office = byId("ds_office");
+  // Helper to find matching field inside a form/container by id suffix or name
+  function findField(container, fieldName) {
+    return (
+      container.querySelector(`[id$="_${fieldName}"]`) ||
+      container.querySelector(`[name="${fieldName}"]`) ||
+      container.querySelector(`[data-field="${fieldName}"]`)
+    );
+  }
 
+  // Province, District and DS Office dropdowns for any form/container
+  function bindAddressGroup(province, district, office) {
     if (!district || !province || !office) return;
 
     function updateDistrictOptions() {
@@ -157,22 +152,22 @@
       const selectedDistrict = district.value;
       const oldOffice = office.value;
 
-      office.innerHTML = '<option value="">Select...</option>';
+      if (office.tagName === "SELECT") {
+        office.innerHTML = '<option value="">Select...</option>';
 
-      (ds[selectedDistrict] || "")
-        .split(",")
-        .filter(Boolean)
-        .forEach(name => {
-          const option = document.createElement("option");
+        (ds[selectedDistrict] || "")
+          .split(",")
+          .filter(Boolean)
+          .forEach(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            office.appendChild(option);
+          });
 
-          option.value = name;
-          option.textContent = name;
-
-          office.appendChild(option);
-        });
-
-      if (oldOffice) {
-        office.value = oldOffice;
+        if (oldOffice) {
+          office.value = oldOffice;
+        }
       }
     }
 
@@ -183,6 +178,27 @@
     updateDistrictOptions();
   }
 
-  setupAddressDropdowns();
+  function setupAddressDropdowns() {
+    // 1. Check forms/containers first (supports multiple forms on a page)
+    const containers = Array.from(document.querySelectorAll("form, .glass, .step-container"));
+    let matchedAny = false;
 
+    containers.forEach(container => {
+      const province = findField(container, "province");
+      const district = findField(container, "district");
+      const office = findField(container, "ds_office");
+
+      if (province && district && office) {
+        bindAddressGroup(province, district, office);
+        matchedAny = true;
+      }
+    });
+
+    // 2. Fallback to standard f_province / f_district / f_ds_office IDs
+    if (!matchedAny) {
+      bindAddressGroup(byId("province"), byId("district"), byId("ds_office"));
+    }
+  }
+
+  setupAddressDropdowns();
 })();

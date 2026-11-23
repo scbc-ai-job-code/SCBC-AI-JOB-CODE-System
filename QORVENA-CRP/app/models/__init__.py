@@ -305,6 +305,13 @@ class Shareholder(_Person, TimestampMixin, db.Model):
     nationality = db.Column(db.String(60))
     shares_count = db.Column(db.Integer, nullable=False)
     share_type = db.Column(db.String(30), default="Ordinary")
+
+    # Shareholder address details
+    city = db.Column(db.String(80))
+    province = db.Column(db.String(60))
+    district = db.Column(db.String(60))
+    ds_office = db.Column(db.String(100))
+
     company = db.relationship("Company", back_populates="shareholders")
     __table_args__ = (db.CheckConstraint("shares_count > 0", name="ck_shares_positive"),)
 
@@ -316,6 +323,13 @@ class Secretary(_Person, TimestampMixin, db.Model):
     email = db.Column(db.String(190))
     phone = db.Column(db.String(30))
     registration_no = db.Column(db.String(40))
+
+    # Secretary address details
+    city = db.Column(db.String(80))
+    province = db.Column(db.String(60))
+    district = db.Column(db.String(60))
+    ds_office = db.Column(db.String(100))
+
     company = db.relationship("Company", back_populates="secretaries")
 
 

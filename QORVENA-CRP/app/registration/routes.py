@@ -1,4 +1,3 @@
-
 from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -34,6 +33,41 @@ from .steps import (
 )
 
 bp = Blueprint("registration", __name__, url_prefix="/registration")
+
+ADDRESS_PERSON_STEPS = (4, 5, 6)  # Director, Shareholder, Secretary
+
+
+def _attach_ds_choices(fields, district):
+    ds_choices = (
+        DS_OFFICES.get(district or "", "").split(",")
+        if district else []
+    )
+    return [
+        Field(
+            f.name,
+            f.label,
+            f.kind,
+            f.required,
+            ds_choices if f.name == "ds_office" else f.choices
+        )
+        for f in fields
+    ]
+
+
+def _validate_address_fields(values, errors):
+    district = values.get("district")
+    if not district:
+        return
+
+    expected = DISTRICT_PROVINCE.get(district)
+    if expected and values.get("province") != expected:
+        errors["province"] = f"{district} belongs to {expected} Province."
+
+    allowed_offices = [
+        o for o in DS_OFFICES.get(district, "").split(",") if o
+    ]
+    if values.get("ds_office") not in allowed_offices:
+        errors["ds_office"] = "Choose a DS Office belonging to the selected district."
 
 
 @bp.route("/start", methods=["GET", "POST"])
@@ -153,28 +187,12 @@ def step(app_id, n):
         fields = list(STEP_FIELDS[n])
 
         if n == 1:
-
             district = (
                 request.form.get("district")
                 if request.method == "POST"
                 else company.district
             )
-
-            ds_choices = (
-                DS_OFFICES.get(district or "", "").split(",")
-                if district else []
-            )
-
-            fields = [
-                Field(
-                    f.name,
-                    f.label,
-                    f.kind,
-                    f.required,
-                    ds_choices if f.name == "ds_office" else f.choices
-                )
-                for f in fields
-            ]
+            fields = _attach_ds_choices(fields, district)
 
         ctx["fields"] = fields
 
@@ -189,42 +207,12 @@ def step(app_id, n):
                     **ctx
                 ), 400
 
-            # Validate company district and province
+            # Validate company district, province and DS Office
             if n == 1 and values.get("district"):
-
-                expected = DISTRICT_PROVINCE.get(
-                    values["district"]
-                )
-
-                if values.get("province") != expected:
-                    ctx.update(
-                        errors={
-                            "province": (
-                                f"{values['district']} belongs to {expected} Province."
-                            )
-                        },
-                        data=request.form
-                    )
-
-                    return render_template(
-                        "registration/step.html",
-                        **ctx
-                    ), 400
-
-                allowed_offices = DS_OFFICES.get(
-                    values["district"], ""
-                ).split(",")
-
-                if values.get("ds_office") not in allowed_offices:
-                    ctx.update(
-                        errors={
-                            "ds_office": (
-                                "Choose a DS Office belonging to the selected district."
-                            )
-                        },
-                        data=request.form
-                    )
-
+                addr_errors = {}
+                _validate_address_fields(values, addr_errors)
+                if addr_errors:
+                    ctx.update(errors=addr_errors, data=request.form)
                     return render_template(
                         "registration/step.html",
                         **ctx
@@ -301,30 +289,14 @@ def step(app_id, n):
 
         fields = list(fields)
 
-        # Director DS Office dropdown choices
-        if n == 4:
-
+        # DS Office dropdown choices for Director, Shareholder, and Secretary
+        if n in ADDRESS_PERSON_STEPS:
             district = (
                 request.form.get("district")
                 if request.method == "POST"
                 else ""
             )
-
-            ds_choices = (
-                DS_OFFICES.get(district or "", "").split(",")
-                if district else []
-            )
-
-            fields = [
-                Field(
-                    f.name,
-                    f.label,
-                    f.kind,
-                    f.required,
-                    ds_choices if f.name == "ds_office" else f.choices
-                )
-                for f in fields
-            ]
+            fields = _attach_ds_choices(fields, district)
 
         ctx.update(
             fields=fields,
@@ -390,29 +362,9 @@ def step(app_id, n):
                             "A director must be at least 18 years old."
                         )
 
-                # Director province validation
-                if n == 4 and values.get("district"):
-
-                    expected = DISTRICT_PROVINCE.get(
-                        values["district"]
-                    )
-
-                    if values.get("province") != expected:
-
-                        errors["province"] = (
-                            f"{values['district']} belongs to {expected} Province."
-                        )
-
-                    # Director DS Office validation
-                    allowed_offices = DS_OFFICES.get(
-                        values["district"], ""
-                    ).split(",")
-
-                    if values.get("ds_office") not in allowed_offices:
-
-                        errors["ds_office"] = (
-                            "Choose a DS Office belonging to the selected district."
-                        )
+                # Province and DS Office validation for Director, Shareholder, and Secretary
+                if n in ADDRESS_PERSON_STEPS and values.get("district"):
+                    _validate_address_fields(values, errors)
 
                 if errors:
 

@@ -11,8 +11,9 @@
 
 {% if n in (4, 5, 6, 7) %}
   <div class="glass"><h3>{{ label }}s added ({{ items|length }})</h3>
-  {% if items %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>NIC / Passport</th><th>Details</th><th></th></tr></thead><tbody>
+  {% if items %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>NIC / Passport</th><th>Address</th><th>Details</th><th></th></tr></thead><tbody>
   {% for it in items %}<tr><td>{{ it.full_name }}</td><td>{{ it.nic_passport }}</td>
+    <td>{{ [it.address, it.city, it.district, it.province, it.ds_office]|select|join(', ') if n in (4, 5, 6) else (it.address or '') }}</td>
     <td>{% if n == 5 %}{{ it.shares_count }} {{ it.share_type }} shares{% elif n == 7 %}{{ it.ownership_percent }}% - {{ it.control_type }}{% else %}{{ it.email or '' }}{% endif %}</td>
     <td><form method="post" data-confirm="Remove this {{ label|lower }}?">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="item_id" value="{{ it.id }}"><button class="btn btn-sm btn-danger" type="submit">Remove</button></form></td></tr>{% endfor %}
   </tbody></table></div>{% else %}<p>None added yet.</p>{% endif %}</div>
@@ -20,8 +21,8 @@
   <form method="post" class="grid g2" novalidate>{{ csrf() }}<input type="hidden" name="action" value="add">
     {% for f in fields %}{{ input(f, data, errors) }}{% endfor %}
     <div><button class="btn btn-green" type="submit">Add {{ label|lower }}</button></div></form></div>
-  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">&larr; Back</a>
-  <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=n+1) }}">Continue &rarr;</a></div>
+  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">← Back</a>
+  <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=n+1) }}">Continue →</a></div>
 
 {% elif n == 8 %}
   {% set c = application.company %}
@@ -31,8 +32,8 @@
     <a class="btn btn-sm" href="{{ url_for('registration.step', app_id=application.id, n=1) }}">Edit Step 1 details</a>
   </div>
   <div class="row" style="margin-top:1rem">
-    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=7) }}">&larr; Back</a>
-    <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">Continue to documents &rarr;</a>
+    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=7) }}">← Back</a>
+    <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">Continue to documents →</a>
   </div>
 
 {% elif n == 9 %}
@@ -49,7 +50,7 @@
   {% for d in docs %}<tr><td>{{ d.doc_type }}</td><td>{{ d.original_filename }}</td><td>{{ badge(d.status) }}</td><td class="row"><a class="btn btn-sm" href="{{ url_for('documents.preview', doc_id=d.id) }}">Preview</a>
   <form method="post" action="{{ url_for('documents.replace', doc_id=d.id) }}" enctype="multipart/form-data" class="row">{{ csrf() }}<input type="hidden" name="next" value="{{ url_for('registration.step', app_id=application.id, n=9) }}"><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="width:170px"><button class="btn btn-sm" type="submit">Replace</button></form></td></tr>
   {% else %}<tr><td>No documents yet.</td></tr>{% endfor %}</tbody></table></div></div>
-  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=8) }}">&larr; Back</a><a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=10) }}">Review &rarr;</a></div>
+  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=8) }}">← Back</a><a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=10) }}">Review →</a></div>
 
 {% elif n == 10 %}
   {% set c = application.company %}
@@ -66,15 +67,15 @@
     {% for step, msg in problems %}<li>{{ msg }} <a href="{{ url_for('registration.step', app_id=application.id, n=step) }}">Go to step</a></li>{% endfor %}</ul></div>
   {% else %}<div class="notice" style="margin-top:1rem">Service fee: <strong>{{ application.service.price|money(application.service.currency) }}</strong>. Payment is not taken now. It opens after an officer approves your application. Everything looks complete. By submitting you confirm the information is accurate. Company Registration Portal does not guarantee approval; the relevant authority decides.</div>{% endif %}
   <form method="post" action="{{ url_for('registration.submit', app_id=application.id) }}" class="row" data-confirm="Submit this application for review?">{{ csrf() }}
-    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">&larr; Back</a>
+    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">← Back</a>
     <button class="btn btn-gold" type="submit" {% if problems %}disabled{% endif %}>{{ 'Resubmit application' if is_resubmission else 'Submit application' }}</button></form>
 
 {% else %}
   <div class="glass"><form method="post" novalidate>{{ csrf() }}
     {% for f in fields %}{{ input(f, data, errors) }}{% endfor %}
-    <div class="row">{% if n > 1 %}<a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">&larr; Back</a>{% endif %}
+    <div class="row">{% if n > 1 %}<a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">← Back</a>{% endif %}
     <button class="btn" type="submit" name="nav" value="save">Save draft</button>
-    <button class="btn btn-gold" type="submit" name="nav" value="next">Save &amp; continue &rarr;</button></div></form></div>
+    <button class="btn btn-gold" type="submit" name="nav" value="next">Save & continue →</button></div></form></div>
 {% endif %}
-{% if n == 1 %}<script src="{{ url_for('static', filename='js/company-registration.js') }}" defer></script>{% endif %}
+{% if n in (1, 4, 5, 6) %}<script src="{{ url_for('static', filename='js/company-registration.js') }}" defer></script>{% endif %}
 {% endblock %}
