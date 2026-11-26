@@ -1,0 +1,41 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro badge(status) %}<span class="badge {{ status|status_class }}">{{ status }}</span>{% endmacro %}
+
+{% macro wtf(field, autocomplete=None) %}
+<div class="field {% if field.errors %}has-error{% endif %}">
+  {{ field.label }}
+  {{ field(autocomplete=autocomplete) if autocomplete else field() }}
+  {% for e in field.errors %}<p class="err">{{ e }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro render_pager(p, endpoint) %}
+{% if p.pages > 1 %}
+<div class="pager">
+  {% if p.has_prev %}<a class="btn btn-sm" href="{{ url_for(endpoint, page=p.prev_num, **kwargs) }}">&larr; Prev</a>{% endif %}
+  <span class="muted">Page {{ p.page }} of {{ p.pages }}</span>
+  {% if p.has_next %}<a class="btn btn-sm" href="{{ url_for(endpoint, page=p.next_num, **kwargs) }}">Next &rarr;</a>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro input(f, data, errors) %}
+<div class="field {% if errors.get(f.name) %}has-error{% endif %}">
+  <label for="f_{{ f.name }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+  {% set val = data.get(f.name) %}
+  {% if f.kind == 'textarea' %}
+    <textarea id="f_{{ f.name }}" name="{{ f.name }}" rows="4" maxlength="2000">{{ val if val is not none else '' }}</textarea>
+  {% elif f.kind == 'select' %}
+    <select id="f_{{ f.name }}" name="{{ f.name }}">
+      <option value="">Select...</option>
+      {% for c in f.choices %}<option value="{{ c }}" {% if val == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  {% else %}
+    {% set t = {'number':'number','percent':'number','int':'number','date':'date','email':'email','tel':'tel'}.get(f.kind, 'text') %}
+    <input id="f_{{ f.name }}" type="{{ t }}" name="{{ f.name }}" value="{{ val if val is not none else '' }}" maxlength="255"
+      {% if t == 'number' %}step="any" min="0"{% endif %}>
+  {% endif %}
+  {% if errors.get(f.name) %}<p class="err">{{ errors.get(f.name) }}</p>{% endif %}
+</div>
+{% endmacro %}

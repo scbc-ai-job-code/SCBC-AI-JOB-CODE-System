@@ -1,9 +1,0 @@
-{% extends 'public_base.html' %}
-{% from 'partials/_macros.html' import csrf, wtf %}
-{% block title %}Create account{% endblock %}
-{% block content %}
-<div class="container"><div class="glass form-narrow"><h2>Create your account</h2><p>Customer accounts can start and track company registrations.</p>
-<form method="post" novalidate>{{ csrf() }}{{ wtf(form.full_name, 'name') }}{{ wtf(form.email, 'email') }}{{ wtf(form.phone, 'tel') }}{{ wtf(form.password, 'new-password') }}{{ wtf(form.confirm, 'new-password') }}
-<button class="btn btn-gold" type="submit">Create account</button></form>
-<p style="margin-top:1rem">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p></div></div>
-{% endblock %}

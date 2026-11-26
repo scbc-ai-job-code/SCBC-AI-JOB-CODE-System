@@ -1,0 +1,83 @@
+{% extends 'portal_base.html' %}
+{% from 'partials/_macros.html' import csrf, input, badge %}
+{% block title %}{{ titles[n] }}{% endblock %}
+{% block content %}
+<section><div class="container">
+<div class="row between"><div><p class="eyebrow">New Registration &middot; {{ application.reference_no }}</p><h2>Step {{ {1:1,4:2,5:3,6:4,7:5,8:6,9:7,10:8}[n] }} of 8: {{ titles[n] }}</h2></div>{{ badge(application.status) }}</div>
+<div class="progress"><div style="width: {{ {1:12.5,4:25,5:37.5,6:50,7:62.5,8:75,9:87.5,10:100}[n] }}%"></div></div>
+<div class="steps" style="margin-top:1rem">
+{% for i, t in titles.items() %}<a href="{{ url_for('registration.step', app_id=application.id, n=i) }}" class="{% if i == n %}active{% elif i < application.current_step %}done{% endif %}">{{ loop.index }}. {{ t }}</a>{% endfor %}</div>
+
+{% if n == 1 %}<p class="muted">Enter the company details in one form. Sinhala and Tamil name suggestions are generated online when you enter or click the company name; you can edit both translations manually.</p>{% elif n == 8 %}<p class="muted">Your registered office details were collected in Step 1. Review them below before continuing.</p>{% endif %}
+
+{% if n in (4, 5, 6, 7) %}
+  <div class="glass"><h3>{{ label }}s added ({{ items|length }})</h3>
+  {% if items %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>NIC / Passport</th><th>Address</th><th>Details</th><th></th></tr></thead><tbody>
+  {% for it in items %}<tr><td>{{ it.full_name }}</td><td>{{ it.nic_passport }}</td>
+    <td>{{ [it.address, it.city, it.district, it.province, it.ds_office]|select|join(', ') if n in (4, 5, 6) else ([it.address, it.district, it.province, it.ds_office]|select|join(', ')) }}</td>
+    <td>{% if n == 5 %}{{ it.shares_count }} {{ it.share_type }} shares{% elif n == 7 %}{{ it.ownership_percent }}% - {{ it.control_type }}{% else %}{{ it.email or '' }}{% endif %}</td>
+    <td><form method="post" data-confirm="Remove this {{ label|lower }}?">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="item_id" value="{{ it.id }}"><button class="btn btn-sm btn-danger" type="submit">Remove</button></form></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<p>None added yet.</p>{% endif %}</div>
+  <div class="glass" style="margin-top:1rem"><h3>Add {{ label|lower }}</h3>
+  <form method="post" class="grid g2" novalidate>{{ csrf() }}<input type="hidden" name="action" value="add">
+    {% for f in fields %}{{ input(f, data, errors) }}{% endfor %}
+    <div><button class="btn btn-green" type="submit">Add {{ label|lower }}</button></div></form></div>
+  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">← Back</a>
+  <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=n+1) }}">Continue →</a></div>
+
+{% elif n == 8 %}
+  {% set c = application.company %}
+  <div class="glass">
+    <h3>Registered office details</h3>
+    <p>{{ [c.address_line1, c.address_line2, c.city, c.mail_address, c.province, c.district, c.ds_office, c.postal_code]|select|join(', ') or 'No address details saved yet.' }}</p>
+    <a class="btn btn-sm" href="{{ url_for('registration.step', app_id=application.id, n=1) }}">Edit Step 1 details</a>
+  </div>
+  <div class="row" style="margin-top:1rem">
+    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=7) }}">← Back</a>
+    <a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">Continue to documents →</a>
+  </div>
+
+{% elif n == 9 %}
+  <div class="glass"><h3>Required documents</h3>
+  <p>PDF, PNG or JPG, up to {{ config.MAX_UPLOAD_MB }} MB each. Final requirements are confirmed by our staff.</p>
+  <ul>{% for t in required %}{% set got = docs|selectattr('doc_type', 'equalto', t)|list %}<li>{{ t }} - {% if got %}<span class="badge ok">uploaded</span>{% else %}<span class="badge warn">missing</span>{% endif %}</li>{% endfor %}</ul></div>
+  <div class="glass" style="margin-top:1rem"><h3>Upload</h3>
+  <form method="post" action="{{ url_for('documents.upload') }}" enctype="multipart/form-data" class="grid g3">{{ csrf() }}
+    <input type="hidden" name="application_id" value="{{ application.id }}"><input type="hidden" name="next" value="{{ url_for('registration.step', app_id=application.id, n=9) }}">
+    <div class="field"><label for="doc_type">Document type</label><select id="doc_type" name="doc_type">{% for t in doc_types %}<option>{{ t }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="file">File</label><input id="file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required></div>
+    <div><button class="btn btn-green" type="submit">Upload securely</button></div></form></div>
+  <div class="glass" style="margin-top:1rem"><h3>Uploaded</h3><div class="table-wrap"><table><tbody>
+  {% for d in docs %}<tr><td>{{ d.doc_type }}</td><td>{{ d.original_filename }}</td><td>{{ badge(d.status) }}</td><td class="row"><a class="btn btn-sm" href="{{ url_for('documents.preview', doc_id=d.id) }}">Preview</a>
+  <form method="post" action="{{ url_for('documents.replace', doc_id=d.id) }}" enctype="multipart/form-data" class="row">{{ csrf() }}<input type="hidden" name="next" value="{{ url_for('registration.step', app_id=application.id, n=9) }}"><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="width:170px"><button class="btn btn-sm" type="submit">Replace</button></form></td></tr>
+  {% else %}<tr><td>No documents yet.</td></tr>{% endfor %}</tbody></table></div></div>
+  <div class="row" style="margin-top:1rem"><a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=8) }}">← Back</a><a class="btn btn-gold" href="{{ url_for('registration.step', app_id=application.id, n=10) }}">Review →</a></div>
+
+{% elif n == 10 %}
+  {% set c = application.company %}
+  <div class="grid g2">
+    <div class="glass"><h3>Company</h3><p>{{ c.proposed_name_1 or '-' }}<br>{{ c.company_type or '-' }}<br>Applicant: {{ c.applicant_name or '-' }}<br>Sinhala: {{ c.name_sinhala or '-' }}<br>Tamil: {{ c.name_tamil or '-' }}<br>{{ c.business_activity or '-' }}<br>Capital: {{ c.authorized_capital|money if c.authorized_capital is not none else '-' }}
+      <br>Share investment: {{ c.share_investment|money if c.share_investment is not none else '-' }}
+      <br>Abbreviation: {{ c.abbreviation_expansion or '-' }}</p>
+      <h3>Registered office</h3><p>{{ [c.address_line1, c.address_line2, c.city, c.province, c.district, c.ds_office, c.postal_code, c.mail_address]|select|join(', ') or '-' }}</p></div>
+    <div class="glass"><h3>People</h3><p>{{ c.directors|length }} director(s), {{ c.shareholders|length }} stakeholder(s), {{ c.secretaries|length }} secretary, {{ c.beneficial_owners|length }} beneficial owner(s)<br>{{ application.current_documents|length }} document(s) uploaded</p>
+      <a class="btn btn-sm" href="{{ url_for('reports.application_pdf', kind='summary', app_id=application.id) }}" target="_blank" rel="noopener">Download summary PDF</a>
+      <a class="btn btn-sm" href="{{ url_for('reports.application_pdf', kind='checklist', app_id=application.id) }}" target="_blank" rel="noopener">Document checklist PDF</a></div>
+  </div>
+  {% if problems %}<div class="notice" style="margin-top:1rem"><strong>Fix these before submitting:</strong><ul>
+    {% for step, msg in problems %}<li>{{ msg }} <a href="{{ url_for('registration.step', app_id=application.id, n=step) }}">Go to step</a></li>{% endfor %}</ul></div>
+  {% else %}<div class="notice" style="margin-top:1rem">Everything looks complete. By submitting you confirm the information is accurate. Company Registration Portal does not guarantee approval; the relevant authority decides.</div>{% endif %}
+  <form method="post" action="{{ url_for('registration.submit', app_id=application.id) }}" class="row" data-confirm="Submit this application for review?">{{ csrf() }}
+    <a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=9) }}">← Back</a>
+    <button class="btn btn-gold" type="submit" {% if problems %}disabled{% endif %}>{{ 'Resubmit application' if is_resubmission else 'Submit application' }}</button></form>
+
+{% else %}
+  <div class="glass"><form method="post" novalidate>{{ csrf() }}
+    {% for f in fields %}{{ input(f, data, errors) }}{% endfor %}
+    <div class="row">{% if n > 1 %}<a class="btn" href="{{ url_for('registration.step', app_id=application.id, n=(1 if n == 4 else n-1)) }}">← Back</a>{% endif %}
+    <button class="btn" type="submit" name="nav" value="save">Save draft</button>
+    <button class="btn btn-gold" type="submit" name="nav" value="next">Save & continue →</button></div></form></div>
+{% endif %}
+{% if n in (1, 4, 5, 6, 7) %}<script src="{{ url_for('static', filename='js/company-registration.js') }}" defer></script>{% endif %}
+</div></section>
+{% endblock %}
