@@ -89,7 +89,7 @@ def create_app(config_class=Config):
         resp.headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-            "script-src 'self'; connect-src 'self' https://api.mymemory.translated.net; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'")
+            "script-src 'self'; connect-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'")
         if resp.mimetype == "text/html" or (current_user and current_user.is_authenticated):
             resp.headers.setdefault("Cache-Control", "no-store")
         return resp

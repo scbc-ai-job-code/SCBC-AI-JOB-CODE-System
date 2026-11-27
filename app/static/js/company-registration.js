@@ -61,116 +61,35 @@
 
   const byId = id => document.getElementById("f_" + id);
 
-  // Company name translation elements
+  // Company name -> Sinhala / Tamil, filled in automatically as the name is typed.
+  // Uses the offline NameTranslit helper (js/name-translit.js): instant, no internet,
+  // no daily quota. The two fields stay editable for manual corrections.
   const company = byId("proposed_name_1");
   const si = byId("name_sinhala");
   const ta = byId("name_tamil");
 
-  let translationTimer;
-  let translationRun = 0;
+  if (company && si && ta && window.NameTranslit) {
+    const convert = (value, lang) => window.NameTranslit.transliterate(value, lang);
+    let lastSource = company.value.trim();
 
-  const SCRIPT_RANGE = { si: /[\u0D80-\u0DFF]/, ta: /[\u0B80-\u0BFF]/ };
-  const LANG_PAIRS = { si: ["en|si", "en|si-LK"], ta: ["en|ta", "en|ta-IN", "en|ta-LK"] };
-  const NOTICE_TEXT = {
-    si: "Sinhala suggestion unavailable right now - please type it manually.",
-    ta: "Tamil suggestion unavailable right now - please type it manually."
-  };
-
-  function setNotice(target, lang, show) {
-    let note = document.getElementById("tr_note_" + lang);
-    if (!note && show) {
-      note = document.createElement("p");
-      note.id = "tr_note_" + lang;
-      note.className = "muted";
-      note.style.fontSize = ".8rem";
-      target.parentNode.appendChild(note);
-    }
-    if (note) {
-      note.textContent = show ? NOTICE_TEXT[lang] : "";
-    }
-  }
-
-  // Pick a usable translation: it must be written in the target script
-  // (MyMemory sometimes echoes the English text or returns a quota warning).
-  function pickTranslation(data, lang) {
-    const ok = t =>
-      typeof t === "string" &&
-      SCRIPT_RANGE[lang].test(t) &&
-      !/MYMEMORY|INVALID|QUERY LENGTH/i.test(t);
-
-    const main = data && data.responseData && data.responseData.translatedText;
-    if (ok(main)) return main;
-
-    const matches = (data && data.matches) || [];
-    for (const m of matches) {
-      if (ok(m.translation)) return m.translation;
-    }
-    return "";
-  }
-
-  async function fetchTranslation(text, lang) {
-    for (const pair of LANG_PAIRS[lang]) {
-      try {
-        const url =
-          "https://api.mymemory.translated.net/get?q=" +
-          encodeURIComponent(text) +
-          "&langpair=" + encodeURIComponent(pair);
-
-        const response = await fetch(url);
-        if (!response.ok) continue;
-
-        const result = pickTranslation(await response.json(), lang);
-        if (result) return result;
-      } catch (_) {
-        // try the next language code
-      }
-    }
-    return "";
-  }
-
-  async function translate(text, lang, target, runId) {
-    if (!text.trim()) {
-      target.value = "";
-      setNotice(target, lang, false);
-      return;
+    // Page just opened: only fill fields that are still empty (keeps saved values).
+    if (lastSource) {
+      if (!si.value.trim()) si.value = convert(lastSource, "si");
+      if (!ta.value.trim()) ta.value = convert(lastSource, "ta");
     }
 
-    const result = await fetchTranslation(text, lang);
-
-    // Ignore stale answers if the company name changed meanwhile.
-    if (runId !== translationRun || target.dataset.source !== text) return;
-
-    if (result) {
-      target.value = result;
-      setNotice(target, lang, false);
-    } else {
-      setNotice(target, lang, !target.value.trim());
-    }
-  }
-
-  if (company && si && ta) {
-    const run = () => {
+    // The English name changed: refresh both translations.
+    const refresh = () => {
       const value = company.value.trim();
-      if (si.dataset.source === value && ta.dataset.source === value && (si.value || ta.value)) return;
-
-      si.dataset.source = value;
-      ta.dataset.source = value;
-
-      clearTimeout(translationTimer);
-      translationTimer = setTimeout(async () => {
-        const runId = ++translationRun;
-        // Tamil first, run on its own request so one language never blocks the other.
-        await Promise.all([
-          translate(value, "ta", ta, runId),
-          translate(value, "si", si, runId)
-        ]);
-      }, 450);
+      if (value === lastSource) return;
+      lastSource = value;
+      si.value = convert(value, "si");
+      ta.value = convert(value, "ta");
     };
 
-    company.addEventListener("input", run);
-    company.addEventListener("click", run);
-    company.addEventListener("change", run);
-    company.addEventListener("blur", run);
+    ["input", "change", "blur", "keyup", "paste"].forEach(evt =>
+      company.addEventListener(evt, () => setTimeout(refresh, 0))
+    );
   }
 
   // Helper to find matching field inside a form/container by id suffix or name

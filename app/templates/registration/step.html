@@ -4,11 +4,12 @@
 {% block content %}
 <section><div class="container">
 <div class="row between"><div><p class="eyebrow">New Registration &middot; {{ application.reference_no }}</p><h2>Step {{ {1:1,4:2,5:3,6:4,7:5,8:6,9:7,10:8}[n] }} of 8: {{ titles[n] }}</h2></div>{{ badge(application.status) }}</div>
-<div class="progress"><div style="width: {{ {1:12.5,4:25,5:37.5,6:50,7:62.5,8:75,9:87.5,10:100}[n] }}%"></div></div>
+{% set progress_widths = {1:12.5,4:25,5:37.5,6:50,7:62.5,8:75,9:87.5,10:100} %}
+<progress class="progress" value="{{ progress_widths[n] }}" max="100" aria-label="Registration progress"></progress>
 <div class="steps" style="margin-top:1rem">
 {% for i, t in titles.items() %}<a href="{{ url_for('registration.step', app_id=application.id, n=i) }}" class="{% if i == n %}active{% elif i < application.current_step %}done{% endif %}">{{ loop.index }}. {{ t }}</a>{% endfor %}</div>
 
-{% if n == 1 %}<p class="muted">Enter the company details in one form. Sinhala and Tamil name suggestions are generated online when you enter or click the company name; you can edit both translations manually.</p>{% elif n == 8 %}<p class="muted">Your registered office details were collected in Step 1. Review them below before continuing.</p>{% endif %}
+{% if n == 1 %}<p class="muted">Enter the company details in one form. The Sinhala and Tamil names are filled in automatically as you type the company name; you can still correct them by hand if needed.</p>{% elif n == 8 %}<p class="muted">Your registered office details were collected in Step 1. Review them below before continuing.</p>{% endif %}
 
 {% if n in (4, 5, 6, 7) %}
   <div class="glass"><h3>{{ label }}s added ({{ items|length }})</h3>
@@ -78,6 +79,6 @@
     <button class="btn" type="submit" name="nav" value="save">Save draft</button>
     <button class="btn btn-gold" type="submit" name="nav" value="next">Save & continue →</button></div></form></div>
 {% endif %}
-{% if n in (1, 4, 5, 6, 7) %}<script src="{{ url_for('static', filename='js/company-registration.js') }}" defer></script>{% endif %}
+{% if n in (1, 4, 5, 6, 7) %}<script src="{{ url_for('static', filename='js/name-translit.js') }}" defer></script><script src="{{ url_for('static', filename='js/company-registration.js') }}" defer></script>{% endif %}
 </div></section>
 {% endblock %}
