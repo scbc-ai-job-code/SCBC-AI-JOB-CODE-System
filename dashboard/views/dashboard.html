@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | S&amp;C Business Consultants (Pvt) Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="bar"><a class="brand" href="/">S&amp;C <span>Business Consultants</span> (Pvt) Ltd</a>
+  <div class="top"><button class="btn ghost" id="menu" type="button" aria-expanded="false">Job codes</button>
+  <span id="who"></span><button class="btn ghost" id="out" type="button">Log out</button></div></header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Job codes">
+    <input id="q" type="search" placeholder="Search code or name" aria-label="Search job codes">
+    <div id="nav"></div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let jobs = [];
+// Santhiya's CRP system address. Change this if it runs somewhere else.
+const CRP_URL = 'http://127.0.0.1:5000/';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const current = () => decodeURIComponent(location.hash.slice(1)) || (jobs[0] && jobs[0].code);
+
+function renderNav() {
+  const q = $('q').value.trim().toLowerCase();
+  const rows = jobs.filter((j) => !q || j.code.toLowerCase().includes(q) || j.name.toLowerCase().includes(q));
+  if (!rows.length) { $('nav').innerHTML = '<p class="empty">No job code matches your search.</p>'; return; }
+  const groups = {};
+  rows.forEach((j) => (groups[j.division] = groups[j.division] || []).push(j));
+  const cur = current();
+  $('nav').innerHTML = Object.entries(groups).map(([d, items]) =>
+    `<h3>${esc(d)} (${items.length})</h3>` + items.map((j) =>
+      `<a class="nav-item" href="${j.code === 'CRP' ? CRP_URL : '#' + esc(j.code)}" aria-current="${j.code === cur}"><b>${esc(j.code)}</b><span>${esc(j.name)}</span></a>`).join('')).join('');
+}
+function renderMain() {
+  const i = jobs.findIndex((j) => j.code === current());
+  const j = jobs[i < 0 ? 0 : i], n = i < 0 ? 0 : i;
+  const prev = jobs[n - 1], next = jobs[n + 1];
+  $('main').innerHTML = `<p class="big">${esc(j.code)}</p><h1>${esc(j.name)}</h1>
+    <p class="div">${esc(j.division)}, job ${n + 1} of ${jobs.length}</p>
+    ${j.code === 'CRP' ? `<p><a class="btn" href="${CRP_URL}">Open CRP system</a></p>` : '<div id="sop"><p class="note">Loading SOP...</p></div>'}
+    <div class="pager">${prev ? `<a class="btn ghost" href="#${esc(prev.code)}">Previous: ${esc(prev.code)}</a>` : ''}${next ? `<a class="btn" href="#${esc(next.code)}">Next: ${esc(next.code)}</a>` : ''}</div>`;
+}
+// SOP files live in public/sops and are named after the job code, e.g. public/sops/ITFA.pdf
+async function showSop() {
+  const box = $('sop');
+  if (!box) return;
+  const i = jobs.findIndex((j) => j.code === current());
+  const code = jobs[i < 0 ? 0 : i].code;
+  const url = `/sops/${encodeURIComponent(code)}.pdf`;
+  const found = await fetch(url, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+  if (box !== $('sop')) return; // user already moved to another job code
+  box.innerHTML = found
+    ? `<p><a class="btn" href="${url}" target="_blank" rel="noopener">Open SOP in new tab</a></p>
+       <iframe src="${url}" title="SOP for ${esc(code)}" style="width:100%;height:75vh;border:1px solid #ccc;margin-bottom:16px"></iframe>`
+    : `<p class="note">SOP for ${esc(code)} has not been added yet.</p>`;
+}
+function refresh() { renderNav(); renderMain(); showSop(); $('side').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); }
+
+(async () => {
+  const me = await fetch('/api/me');
+  if (!me.ok) return (location.href = '/login.html');
+  $('who').textContent = (await me.json()).name;
+  jobs = await (await fetch('/api/job-codes')).json();
+  refresh();
+})();
+window.addEventListener('hashchange', refresh);
+$('q').oninput = renderNav;
+$('menu').onclick = () => { const o = $('side').classList.toggle('open'); $('menu').setAttribute('aria-expanded', o); };
+$('out').onclick = async () => { await fetch('/api/logout', {method:'POST'}); location.href = '/'; };
+</script>
+</body></html>
