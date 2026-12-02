@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isStaff() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().active == true; }
+    function isAdmin() { return isStaff() && me().role == 'admin'; }
+
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if isAdmin();
+    }
+    match /clients/{id} {
+      allow read, create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+    match /applications/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff() && request.resource.data.status == 'Draft';
+      // Only an admin can mark an application approved or completed.
+      allow update: if isAdmin() || (isStaff()
+        && !(resource.data.status in ['Officially Approved', 'Completed', 'Rejected'])
+        && (request.resource.data.status == resource.data.status
+            || !(request.resource.data.status in ['Officially Approved', 'Completed', 'Rejected'])));
+      allow delete: if isAdmin();
+    }
+  }
+}
