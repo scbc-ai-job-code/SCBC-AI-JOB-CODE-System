@@ -1,0 +1,6 @@
+{% extends 'public_base.html' %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+<section><div class="container"><p class="eyebrow">FAQ</p><h1>Frequently asked questions</h1>
+<div class="glass faq">{% for q, a in faqs %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div></div></section>
+{% endblock %}
