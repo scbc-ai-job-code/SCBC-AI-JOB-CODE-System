@@ -1,0 +1,30 @@
+:root{--bg:#0B0F19;--panel:#111827;--panel2:#151D2B;--gold:#EAB308;--emerald:#10B981;--cyan:#22D3EE;--text:#F8FAFC;--muted:#94A3B8;--line:rgba(148,163,184,.18);--bad:#F87171;--radius:18px;--radius-lg:20px}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#0B0F19;color:#F8FAFC;margin:0}
+.glass{background:linear-gradient(145deg,rgba(21,29,43,.78),rgba(17,24,39,.62));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(24px);padding:1.6rem}
+.btn-gold{background:linear-gradient(135deg,#EAB308,#CA8A04);color:#0B0F19;border:0;font-weight:700;padding:.72rem 1.35rem;border-radius:12px;cursor:pointer}
+.btn-green{background:linear-gradient(135deg,#10B981,#059669);color:#04130d;border:0;font-weight:700;padding:.72rem 1.35rem;border-radius:12px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:.72rem 1.35rem;border-radius:12px;cursor:pointer}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.field label{font-size:.85rem;color:var(--muted)}
+input,select,textarea{width:100%;background:rgba(11,15,25,.7);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:.7rem .9rem;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.badge{padding:.12rem .6rem;border-radius:99px;font-size:.75rem;border:1px solid}
+.badge.ok{color:var(--emerald);border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.1)}
+.badge.warn{color:#FBBF24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.badge.bad{color:var(--bad);border-color:rgba(248,113,113,.5)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,15,25,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1.2rem}
+.sidebar{width:240px;border-right:1px solid var(--line);padding:1.2rem .8rem;background:rgba(11,15,25,.55);min-height:calc(100vh - 58px)}
+.sidebar a{display:block;color:var(--muted);padding:.55rem .8rem;border-radius:10px;text-decoration:none;font-size:.92rem}
+.sidebar a.active{background:rgba(234,179,8,.1);color:var(--gold)}
+.portal{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 58px)}
+.main{padding:1.6rem 2rem}
+.form-shell{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}
+@media (max-width:768px){.form-grid{grid-template-columns:1fr}}
+.step-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.step-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .15s ease}
+.step-chip:hover:not(:disabled){border-color:rgba(234,179,8,.45);color:var(--text)}
+.step-chip.active{background:rgba(234,179,8,.14);border-color:var(--gold);color:var(--gold);font-weight:700}
+.step-chip.done{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.45);color:var(--emerald)}
+.step-chip:disabled{opacity:.45;cursor:not-allowed}
+.expense-card{background:rgba(11,15,25,.55);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem}

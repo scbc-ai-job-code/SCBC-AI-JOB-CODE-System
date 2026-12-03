@@ -1,1 +1,13 @@
 node_modules
+<<<<<<< HEAD
+=======
+dist
+.env
+.env.local
+*.local
+
+__pycache__/
+*.py[cod]
+.env
+node_modules/
+>>>>>>> ee7d1f6332d0da47d3a7c2dc8865309ff9339455
