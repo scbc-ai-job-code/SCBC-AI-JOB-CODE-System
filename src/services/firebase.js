@@ -1,7 +1,11 @@
+
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
+import {
+  getAuth,
+  signInAnonymously,
+} from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyBmB4QZTDE9Wv49FqQcntIK0oE3Si8libo',
@@ -21,7 +25,28 @@ export const isStorageEnabled =
   import.meta.env.VITE_ENABLE_FIREBASE_STORAGE === 'true';
 
 const app = initializeApp(firebaseConfig);
+
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
+
+let anonymousSignInPromise = null;
+
+export async function ensureAnonymousAuth() {
+  if (auth.currentUser) {
+    return auth.currentUser;
+  }
+
+  if (!anonymousSignInPromise) {
+    anonymousSignInPromise = signInAnonymously(auth)
+      .then((result) => result.user)
+      .catch((error) => {
+        anonymousSignInPromise = null;
+        throw error;
+      });
+  }
+
+  return anonymousSignInPromise;
+}
+
 export default app;

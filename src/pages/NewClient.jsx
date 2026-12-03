@@ -7,7 +7,6 @@ import SearchableDropdown from '../components/SearchableDropdown';
 import SignaturePad from '../components/SignaturePad';
 import StatusBadge from '../components/StatusBadge';
 import formFields from '../config/formFields.json';
-import { useAuth } from '../context/AuthContext';
 import {
   formatCurrency,
   generateNextClientId,
@@ -43,10 +42,8 @@ function createEmptyExpense() {
   };
 }
 
-function createInitialFormState(user) {
-  const empId = user?.uid
-    ? `EMP-${user.uid.slice(0, 6).toUpperCase()}`
-    : 'EMP-101';
+function createInitialFormState() {
+  const empId = 'EMP-101';
 
   return {
     clientId: '',
@@ -109,13 +106,12 @@ function isSectionVisible(section, formData) {
 
 export default function NewClient() {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const sections = formFields.sections;
 
   const [currentStep, setCurrentStep] = useState(0);
   const [visitedSteps, setVisitedSteps] = useState(() => new Set([0]));
   const [formData, setFormData] = useState(() => {
-    const base = createInitialFormState(user);
+    const base = createInitialFormState();
     try {
       const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
       if (saved) {
@@ -392,7 +388,7 @@ export default function NewClient() {
         ...computedForm,
         clientId: draftId,
         status: 'draft',
-        createdBy: user?.email || 'officer@lprsystem.io',
+        createdBy: 'System User',
       });
       setDraftStatus(`Draft saved (${draftId}) at ${new Date().toLocaleTimeString()}`);
     } catch (err) {
@@ -404,7 +400,7 @@ export default function NewClient() {
 
   const handleDiscardDraft = () => {
     localStorage.removeItem(DRAFT_STORAGE_KEY);
-    setFormData(createInitialFormState(user));
+    setFormData(createInitialFormState());
     setCurrentStep(0);
     setVisitedSteps(new Set([0]));
     setErrors({});
@@ -422,7 +418,7 @@ export default function NewClient() {
         ...computedForm,
         clientId,
         status: 'pending',
-        createdBy: user?.email || 'officer@lprsystem.io',
+        createdBy: 'System User',
       });
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       navigate(`/client/${clientId}`);

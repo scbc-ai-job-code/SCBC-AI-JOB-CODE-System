@@ -1,14 +1,9 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 
 export default function Layout() {
-  const { logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/login');
-  };
+
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -40,13 +35,6 @@ export default function Layout() {
             onClick={() => navigate('/client/new')}
           >
             + New LPR
-          </button>
-          <button
-            type="button"
-            className="btn text-xs py-2 px-3"
-            onClick={handleLogout}
-          >
-            Sign Out
           </button>
         </div>
       </header>
