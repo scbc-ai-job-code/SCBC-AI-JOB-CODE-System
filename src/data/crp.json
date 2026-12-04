@@ -1,0 +1,1031 @@
+{
+ "companyFields": [
+  {
+   "name": "company_type",
+   "label": "Company type",
+   "kind": "select",
+   "required": true,
+   "choices": [
+    "Private",
+    "Private Limited",
+    "Private Limited Company",
+    "Public",
+    "Public Limited",
+    "Public Limited Company",
+    "Company Limited by Guarantee",
+    "Unlimited Company",
+    "Overseas Company"
+   ]
+  },
+  {
+   "name": "proposed_name_1",
+   "label": "Company name",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "applicant_name",
+   "label": "Applicant name",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "name_sinhala",
+   "label": "Company name (Sinhala)",
+   "kind": "text",
+   "required": false,
+   "choices": null
+  },
+  {
+   "name": "name_tamil",
+   "label": "Company name (Tamil)",
+   "kind": "text",
+   "required": false,
+   "choices": null
+  },
+  {
+   "name": "abbreviation_expansion",
+   "label": "Abbreviation expansion (e.g. A = ..., B = ..., C = ...)",
+   "kind": "textarea",
+   "required": false,
+   "choices": null
+  },
+  {
+   "name": "business_activity",
+   "label": "Principal business activity",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "description",
+   "label": "Business description",
+   "kind": "textarea",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "address_line1",
+   "label": "Address line 1",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "address_line2",
+   "label": "Address line 2",
+   "kind": "text",
+   "required": false,
+   "choices": null
+  },
+  {
+   "name": "city",
+   "label": "City / Town",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "mail_address",
+   "label": "Mail address",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "province",
+   "label": "Province",
+   "kind": "select",
+   "required": true,
+   "choices": [
+    "Central",
+    "Eastern",
+    "Northern",
+    "North Central",
+    "North Western",
+    "Sabaragamuwa",
+    "Southern",
+    "Uva",
+    "Western"
+   ]
+  },
+  {
+   "name": "district",
+   "label": "District",
+   "kind": "select",
+   "required": true,
+   "choices": [
+    "Ampara",
+    "Anuradhapura",
+    "Badulla",
+    "Batticaloa",
+    "Colombo",
+    "Galle",
+    "Gampaha",
+    "Hambantota",
+    "Jaffna",
+    "Kalutara",
+    "Kandy",
+    "Kegalle",
+    "Kilinochchi",
+    "Kurunegala",
+    "Mannar",
+    "Matale",
+    "Matara",
+    "Monaragala",
+    "Mullaitivu",
+    "Nuwara Eliya",
+    "Polonnaruwa",
+    "Puttalam",
+    "Ratnapura",
+    "Trincomalee",
+    "Vavuniya"
+   ]
+  },
+  {
+   "name": "ds_office",
+   "label": "Divisional Secretariat (DS) Office",
+   "kind": "select",
+   "required": true,
+   "choices": []
+  },
+  {
+   "name": "postal_code",
+   "label": "Postal code",
+   "kind": "text",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "authorized_capital",
+   "label": "Stated capital (LKR)",
+   "kind": "number",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "share_investment",
+   "label": "Share investment (LKR)",
+   "kind": "number",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "contact_email",
+   "label": "Company contact email",
+   "kind": "email",
+   "required": true,
+   "choices": null
+  },
+  {
+   "name": "contact_phone",
+   "label": "Company contact number",
+   "kind": "tel",
+   "required": true,
+   "choices": null
+  }
+ ],
+ "people": [
+  {
+   "step": 4,
+   "key": "directors",
+   "label": "Director",
+   "fields": [
+    {
+     "name": "full_name",
+     "label": "Full name",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nic_passport",
+     "label": "NIC / Passport no.",
+     "kind": "idno",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nationality",
+     "label": "Nationality",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "date_of_birth",
+     "label": "Date of birth",
+     "kind": "date",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "address",
+     "label": "Residential address",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "city",
+     "label": "City / Town",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "province",
+     "label": "Province",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Central",
+      "Eastern",
+      "Northern",
+      "North Central",
+      "North Western",
+      "Sabaragamuwa",
+      "Southern",
+      "Uva",
+      "Western"
+     ]
+    },
+    {
+     "name": "district",
+     "label": "District",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Monaragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+     ]
+    },
+    {
+     "name": "ds_office",
+     "label": "Divisional Secretariat (DS) Office",
+     "kind": "select",
+     "required": true,
+     "choices": []
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "kind": "email",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "kind": "tel",
+     "required": true,
+     "choices": null
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "key": "shareholders",
+   "label": "Stakeholder",
+   "fields": [
+    {
+     "name": "full_name",
+     "label": "Full name",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nic_passport",
+     "label": "NIC / Passport no.",
+     "kind": "idno",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nationality",
+     "label": "Nationality",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "address",
+     "label": "Address",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "city",
+     "label": "City / Town",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "province",
+     "label": "Province",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Central",
+      "Eastern",
+      "Northern",
+      "North Central",
+      "North Western",
+      "Sabaragamuwa",
+      "Southern",
+      "Uva",
+      "Western"
+     ]
+    },
+    {
+     "name": "district",
+     "label": "District",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Monaragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+     ]
+    },
+    {
+     "name": "ds_office",
+     "label": "Divisional Secretariat (DS) Office",
+     "kind": "select",
+     "required": true,
+     "choices": []
+    },
+    {
+     "name": "shares_count",
+     "label": "Number of shares",
+     "kind": "int",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "share_type",
+     "label": "Share type",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Ordinary",
+      "Preference"
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "key": "secretaries",
+   "label": "Secretary",
+   "fields": [
+    {
+     "name": "full_name",
+     "label": "Full name",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nic_passport",
+     "label": "NIC / Passport no.",
+     "kind": "idno",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "address",
+     "label": "Address",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "city",
+     "label": "City / Town",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "province",
+     "label": "Province",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Central",
+      "Eastern",
+      "Northern",
+      "North Central",
+      "North Western",
+      "Sabaragamuwa",
+      "Southern",
+      "Uva",
+      "Western"
+     ]
+    },
+    {
+     "name": "district",
+     "label": "District",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Monaragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+     ]
+    },
+    {
+     "name": "ds_office",
+     "label": "Divisional Secretariat (DS) Office",
+     "kind": "select",
+     "required": true,
+     "choices": []
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "kind": "email",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "kind": "tel",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "registration_no",
+     "label": "Registration no. (if a secretarial firm)",
+     "kind": "text",
+     "required": false,
+     "choices": null
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "key": "beneficial_owners",
+   "label": "Beneficial owner",
+   "fields": [
+    {
+     "name": "full_name",
+     "label": "Full name",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nic_passport",
+     "label": "NIC / Passport no.",
+     "kind": "idno",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "nationality",
+     "label": "Nationality",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "address",
+     "label": "Address",
+     "kind": "text",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "province",
+     "label": "Province",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Central",
+      "Eastern",
+      "Northern",
+      "North Central",
+      "North Western",
+      "Sabaragamuwa",
+      "Southern",
+      "Uva",
+      "Western"
+     ]
+    },
+    {
+     "name": "district",
+     "label": "District",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Monaragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+     ]
+    },
+    {
+     "name": "ds_office",
+     "label": "Divisional Secretariat (DS) Office",
+     "kind": "select",
+     "required": true,
+     "choices": []
+    },
+    {
+     "name": "ownership_percent",
+     "label": "Ownership / control (%)",
+     "kind": "percent",
+     "required": true,
+     "choices": null
+    },
+    {
+     "name": "control_type",
+     "label": "Nature of control",
+     "kind": "select",
+     "required": true,
+     "choices": [
+      "Direct shareholding",
+      "Indirect shareholding",
+      "Voting rights",
+      "Right to appoint directors",
+      "Other"
+     ]
+    }
+   ]
+  }
+ ],
+ "districtProvince": {
+  "Ampara": "Eastern",
+  "Anuradhapura": "North Central",
+  "Badulla": "Uva",
+  "Batticaloa": "Eastern",
+  "Colombo": "Western",
+  "Galle": "Southern",
+  "Gampaha": "Western",
+  "Hambantota": "Southern",
+  "Jaffna": "Northern",
+  "Kalutara": "Western",
+  "Kandy": "Central",
+  "Kegalle": "Sabaragamuwa",
+  "Kilinochchi": "Northern",
+  "Kurunegala": "North Western",
+  "Mannar": "Northern",
+  "Matale": "Central",
+  "Matara": "Southern",
+  "Monaragala": "Uva",
+  "Mullaitivu": "Northern",
+  "Nuwara Eliya": "Central",
+  "Polonnaruwa": "North Central",
+  "Puttalam": "North Western",
+  "Ratnapura": "Sabaragamuwa",
+  "Trincomalee": "Eastern",
+  "Vavuniya": "Northern"
+ },
+ "dsOffices": {
+  "Ampara": [
+   "Ampara",
+   "Addalaichenai",
+   "Akkaraipattu",
+   "Alayadivembu",
+   "Damana",
+   "Dehiattakandiya",
+   "Kalmunai",
+   "Lahugala",
+   "Mahaoya",
+   "Navithanveli",
+   "Nintavur",
+   "Padiyathalawa",
+   "Samanthurai",
+   "Thirukkovil",
+   "Uhana"
+  ],
+  "Anuradhapura": [
+   "Anuradhapura",
+   "Galnewa",
+   "Galenbindunuwewa",
+   "Horowpothana",
+   "Ipalogama",
+   "Kahatagasdigiliya",
+   "Kebithigollewa",
+   "Kekirawa",
+   "Mahavilachchiya",
+   "Medawachchiya",
+   "Mihinthale",
+   "Nochchiyagama",
+   "Padaviya",
+   "Palagala",
+   "Palugaswewa",
+   "Rajanganaya",
+   "Rambewa",
+   "Thalawa",
+   "Thirappane"
+  ],
+  "Badulla": [
+   "Badulla",
+   "Bandarawela",
+   "Ella",
+   "Hali-Ela",
+   "Haputale",
+   "Kandaketiya",
+   "Lunugala",
+   "Mahiyanganaya",
+   "Meegahakiula",
+   "Passara",
+   "Rideemaliyadda",
+   "Soranathota",
+   "Uva Paranagama",
+   "Welimada"
+  ],
+  "Batticaloa": [
+   "Batticaloa",
+   "Eravur Pattu",
+   "Eravur Town",
+   "Kattankudy",
+   "Koralai Pattu",
+   "Manmunai North",
+   "Manmunai South",
+   "Porativu Pattu"
+  ],
+  "Colombo": [
+   "Colombo",
+   "Dehiwala",
+   "Homagama",
+   "Kaduwela",
+   "Kesbewa",
+   "Kolonnawa",
+   "Maharagama",
+   "Moratuwa",
+   "Padukka",
+   "Ratmalana",
+   "Seethawaka",
+   "Sri Jayawardenepura Kotte",
+   "Thimbirigasyaya"
+  ],
+  "Galle": [
+   "Akmeemana",
+   "Ambalangoda",
+   "Baddegama",
+   "Balapitiya",
+   "Bentota",
+   "Elpitiya",
+   "Galle Four Gravets",
+   "Habaraduwa",
+   "Imaduwa",
+   "Karandeniya",
+   "Nagoda",
+   "Neluwa",
+   "Thawalama",
+   "Yakkalamulla"
+  ],
+  "Gampaha": [
+   "Attanagalla",
+   "Biyagama",
+   "Divulapitiya",
+   "Dompe",
+   "Gampaha",
+   "Ja-Ela",
+   "Katana",
+   "Kelaniya",
+   "Mahara",
+   "Minuwangoda",
+   "Mirigama",
+   "Negombo",
+   "Wattala"
+  ],
+  "Hambantota": [
+   "Ambalantota",
+   "Angunakolapelessa",
+   "Beliatta",
+   "Hambantota",
+   "Katuwana",
+   "Lunugamvehera",
+   "Okewela",
+   "Sooriyawewa",
+   "Tangalle",
+   "Tissamaharama",
+   "Weeraketiya"
+  ],
+  "Jaffna": [
+   "Delft",
+   "Island North",
+   "Island South",
+   "Jaffna",
+   "Karainagar",
+   "Nallur",
+   "Thenmaradchi",
+   "Vadamaradchi East",
+   "Vadamaradchi North",
+   "Vadamaradchi South-West",
+   "Valikamam East",
+   "Valikamam North",
+   "Valikamam South",
+   "Valikamam South-West",
+   "Valikamam West"
+  ],
+  "Kalutara": [
+   "Agalawatta",
+   "Bandaragama",
+   "Beruwala",
+   "Bulathsinhala",
+   "Dodangoda",
+   "Horana",
+   "Ingiriya",
+   "Kalutara",
+   "Madurawela",
+   "Mathugama",
+   "Millaniya",
+   "Palindanuwara",
+   "Panadura",
+   "Walallavita"
+  ],
+  "Kandy": [
+   "Akurana",
+   "Delthota",
+   "Doluwa",
+   "Ganga Ihala Korale",
+   "Harispattuwa",
+   "Hatharispattuwa",
+   "Kandy Four Gravets",
+   "Kundasale",
+   "Medadumbara",
+   "Minipe",
+   "Panvila",
+   "Pasbage Korale",
+   "Pathadumbara",
+   "Pathahewaheta",
+   "Poojapitiya",
+   "Thumpane",
+   "Udadumbara",
+   "Udunuwara",
+   "Yatinuwara"
+  ],
+  "Kegalle": [
+   "Aranayaka",
+   "Bulathkohupitiya",
+   "Dehiovita",
+   "Deraniyagala",
+   "Galigamuwa",
+   "Kegalle",
+   "Mawanella",
+   "Rambukkana",
+   "Ruwanwella",
+   "Warakapola",
+   "Yatiyanthota"
+  ],
+  "Kilinochchi": [
+   "Kandavalai",
+   "Karachchi",
+   "Pachchilaipalli",
+   "Poonakary"
+  ],
+  "Kurunegala": [
+   "Alawwa",
+   "Ambanpola",
+   "Bamunakotuwa",
+   "Bingiriya",
+   "Ganewatta",
+   "Giribawa",
+   "Ibbagamuwa",
+   "Kuliyapitiya East",
+   "Kuliyapitiya West",
+   "Kurunegala",
+   "Mahawa",
+   "Narammala",
+   "Nikaweratiya",
+   "Panduwasnuwara",
+   "Pannala",
+   "Polgahawela",
+   "Wariyapola"
+  ],
+  "Mannar": [
+   "Madhu",
+   "Mannar Town",
+   "Manthai West",
+   "Musalai",
+   "Nanaddan"
+  ],
+  "Matale": [
+   "Ambanganga Korale",
+   "Dambulla",
+   "Galewela",
+   "Laggala-Pallegama",
+   "Matale",
+   "Naula",
+   "Pallepola",
+   "Rattota",
+   "Ukuwela",
+   "Wilgamuwa",
+   "Yatawatta"
+  ],
+  "Matara": [
+   "Akuressa",
+   "Athuraliya",
+   "Devinuwara",
+   "Dickwella",
+   "Hakmana",
+   "Kamburupitiya",
+   "Matara Four Gravets",
+   "Mulatiyana",
+   "Pasgoda",
+   "Pitabeddara",
+   "Thihagoda",
+   "Weligama"
+  ],
+  "Monaragala": [
+   "Badalkumbura",
+   "Bibile",
+   "Buttala",
+   "Kataragama",
+   "Madulla",
+   "Medagama",
+   "Monaragala",
+   "Sevanagala",
+   "Siyambalanduwa",
+   "Thanamalwila",
+   "Wellawaya"
+  ],
+  "Mullaitivu": [
+   "Manthai East",
+   "Maritimepattu",
+   "Oddusuddan",
+   "Puthukudiyiruppu",
+   "Thunukkai",
+   "Welioya"
+  ],
+  "Nuwara Eliya": [
+   "Ambagamuwa",
+   "Hanguranketha",
+   "Kothmale",
+   "Nuwara Eliya",
+   "Walapane"
+  ],
+  "Polonnaruwa": [
+   "Dimbulagala",
+   "Elahera",
+   "Hingurakgoda",
+   "Lankapura",
+   "Medirigiriya",
+   "Thamankaduwa",
+   "Welikanda"
+  ],
+  "Puttalam": [
+   "Anamaduwa",
+   "Arachchikattuwa",
+   "Chilaw",
+   "Dankotuwa",
+   "Kalpitiya",
+   "Karuwalagaswewa",
+   "Madampe",
+   "Mahakumbukkadawala",
+   "Mundel",
+   "Nattandiya",
+   "Pallama",
+   "Puttalam",
+   "Vanathavilluwa"
+  ],
+  "Ratnapura": [
+   "Ayagama",
+   "Balangoda",
+   "Eheliyagoda",
+   "Elapatha",
+   "Embilipitiya",
+   "Godakawela",
+   "Imbulpe",
+   "Kahawatta",
+   "Kalawana",
+   "Kuruwita",
+   "Nivithigala",
+   "Opanayaka",
+   "Pelmadulla",
+   "Ratnapura",
+   "Weligepola"
+  ],
+  "Trincomalee": [
+   "Gomarankadawala",
+   "Kantale",
+   "Kinniya",
+   "Kuchchaveli",
+   "Morawewa",
+   "Muttur",
+   "Padavi Sri Pura",
+   "Seruvila",
+   "Thambalagamuwa",
+   "Trincomalee Town and Gravets",
+   "Verugal"
+  ],
+  "Vavuniya": [
+   "Vavuniya North",
+   "Vavuniya South",
+   "Vengalacheddikulam"
+  ]
+ },
+ "documentTypes": [
+  "Director NIC/Passport",
+  "Shareholder NIC/Passport",
+  "Secretary NIC/Passport",
+  "Proof of Registered Office",
+  "Signed Consent / Declaration",
+  "Other"
+ ],
+ "requiredDocuments": [
+  "Director NIC/Passport",
+  "Proof of Registered Office",
+  "Signed Consent / Declaration"
+ ]
+}
