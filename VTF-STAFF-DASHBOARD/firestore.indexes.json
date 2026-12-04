@@ -1,0 +1,11 @@
+{
+  "indexes": [
+    { "collectionGroup": "customers", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "businessType", "order": "ASCENDING" }, { "fieldPath": "nameLower", "order": "ASCENDING" }] },
+    { "collectionGroup": "customers", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "vatStatus", "order": "ASCENDING" }, { "fieldPath": "nameLower", "order": "ASCENDING" }] },
+    { "collectionGroup": "customers", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "businessType", "order": "ASCENDING" }, { "fieldPath": "vatStatus", "order": "ASCENDING" }, { "fieldPath": "nameLower", "order": "ASCENDING" }] },
+    { "collectionGroup": "vatFilings", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "customerId", "order": "ASCENDING" }, { "fieldPath": "periodStart", "order": "DESCENDING" }] },
+    { "collectionGroup": "vatFilings", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "updatedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "vatFilings", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "year", "order": "ASCENDING" }, { "fieldPath": "updatedAt", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "vtf-staff-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "npm --prefix frontend install && npm --prefix functions install",
+    "dev": "npm --prefix frontend run dev",
+    "dev:local": "concurrently -k -n emulators,web \"npm run emulators\" \"npm run dev\"",
+    "emulators": "firebase emulators:start --only functions,firestore,storage",
+    "build": "npm --prefix frontend run build",
+    "deploy:backend": "firebase deploy --only firestore:rules,firestore:indexes,storage,functions",
+    "deploy:web": "npm run build && firebase deploy --only hosting",
+    "seed:local": "node functions/scripts/seed.js",
+    "seed:production": "node functions/scripts/seed.js --production --confirm",
+    "test": "node --test tests/unit/vatCalc.test.js tests/unit/periods.test.js tests/unit/workflow.test.js tests/unit/filing-id.test.js",
+    "test:integration": "firebase emulators:exec --only firestore,storage \"node --test tests/integration/api.test.js\"",
+    "test:rules": "firebase emulators:exec --only firestore,storage \"node --test tests/rules/rules.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "concurrently": "^9.0.1",
+    "firebase": "^10.14.0",
+    "firebase-tools": "^13.29.0"
+  }
+}
