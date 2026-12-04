@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: process.env.GITHUB_ACTIONS ? '/SCBC-AI-JOB-CODE-System/' : '/',
+  base: '/SCBC-AI-JOB-CODE-System/',
 });
