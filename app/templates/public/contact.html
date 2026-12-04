@@ -1,9 +1,0 @@
-{% extends 'public_base.html' %}
-{% from 'partials/_macros.html' import csrf, wtf %}
-{% block title %}Contact us{% endblock %}
-{% block content %}
-<section><div class="container"><p class="eyebrow">Contact</p><h1>Talk to our team</h1>
-<div class="glass" style="max-width:620px"><form method="post" novalidate>{{ csrf() }}
-{{ wtf(form.name) }}{{ wtf(form.email) }}{{ wtf(form.subject) }}{{ wtf(form.message) }}
-<button class="btn btn-gold" type="submit">Send message</button></form></div></div></section>
-{% endblock %}

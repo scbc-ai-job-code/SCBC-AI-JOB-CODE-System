@@ -1,0 +1,125 @@
+{
+  "sections": [
+    {
+      "id": "personal",
+      "title": "Personal Details",
+      "icon": "user",
+      "fields": [
+        { "id": "clientId", "label": "Client ID", "type": "auto", "required": true },
+        { "id": "fullName", "label": "Full Name", "type": "text", "required": true },
+        { "id": "nic", "label": "NIC Number", "type": "text", "required": true, "validation": "nic_lk" },
+        { "id": "dob", "label": "Date of Birth", "type": "date", "required": true },
+        { "id": "age", "label": "Age", "type": "auto", "required": true },
+        { "id": "contact", "label": "Contact Number", "type": "tel", "required": true },
+        { "id": "address", "label": "Address", "type": "textarea", "required": true },
+        { "id": "occupationType", "label": "Occupation Type", "type": "select", "required": true, "options": ["Salaried", "Business", "Self-employed", "Other"] }
+      ]
+    },
+    {
+      "id": "location",
+      "title": "Address Details",
+      "icon": "map",
+      "fields": [
+        { "id": "province", "label": "Province", "type": "cascading", "required": true },
+        { "id": "district", "label": "District", "type": "cascading", "required": true, "dependsOn": "province" },
+        { "id": "dsDivision", "label": "DS Division", "type": "cascading", "required": true, "dependsOn": "district" },
+        { "id": "gnDivision", "label": "GN Division", "type": "searchable", "required": true, "dependsOn": "dsDivision" }
+      ]
+    },
+    {
+      "id": "occupation",
+      "title": "Occupation Details",
+      "icon": "briefcase",
+      "fields": [
+        { "id": "employer", "label": "Employer / Business Name", "type": "text", "required": true },
+        { "id": "designation", "label": "Designation", "type": "text" },
+        { "id": "netIncome", "label": "Monthly Net Income (LKR)", "type": "number", "required": true },
+        { "id": "yearsEmployment", "label": "Years of Employment", "type": "number" }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business Details",
+      "icon": "store",
+      "conditional": { "field": "occupationType", "equals": ["Business", "Self-employed"] },
+      "fields": [
+        { "id": "businessName", "label": "Business Name", "type": "text" },
+        { "id": "businessRegNo", "label": "Business Registration Number", "type": "text" },
+        { "id": "businessType", "label": "Business Type", "type": "select", "options": ["Retail", "Wholesale", "Manufacturing", "Service", "Agriculture", "Other"] },
+        { "id": "businessAddress", "label": "Business Address", "type": "textarea" },
+        { "id": "annualBusinessIncome", "label": "Annual Business Income (LKR)", "type": "number" }
+      ]
+    },
+    {
+      "id": "loan",
+      "title": "Loan Information",
+      "icon": "bank",
+      "fields": [
+        { "id": "loanType", "label": "Loan Type", "type": "select", "required": true, "options": ["Personal", "Business", "Housing", "Vehicle", "Education", "Agriculture", "Equipment", "Other"] },
+        { "id": "loanAmount", "label": "Loan Amount Required (LKR)", "type": "number", "required": true },
+        { "id": "purposeCategory", "label": "Loan Purpose Category", "type": "select", "required": true, "options": ["Working Capital", "Asset Purchase", "Construction", "Debt Consolidation", "Education", "Medical", "Other"] },
+        { "id": "purposeDescription", "label": "Loan Purpose Description", "type": "textarea", "required": true },
+        { "id": "repaymentPeriod", "label": "Preferred Repayment Period (months)", "type": "number", "required": true },
+        { "id": "existingLoan", "label": "Existing Loan", "type": "toggle", "required": true }
+      ]
+    },
+    {
+      "id": "expenses",
+      "title": "Loan Purpose & Expenses",
+      "icon": "receipt",
+      "array": true,
+      "fields": [
+        { "id": "itemName", "label": "Item / Expense Name", "type": "text", "required": true },
+        { "id": "description", "label": "Description", "type": "textarea" },
+        { "id": "quantity", "label": "Quantity", "type": "number", "required": true },
+        { "id": "unitPrice", "label": "Unit Price (LKR)", "type": "number", "required": true },
+        { "id": "totalCost", "label": "Total Cost (LKR)", "type": "auto" },
+        { "id": "supplierName", "label": "Supplier Name", "type": "text" },
+        { "id": "quotationNo", "label": "Quotation Number", "type": "text" },
+        { "id": "quotationAmount", "label": "Quotation Amount (LKR)", "type": "number" }
+      ]
+    },
+    {
+      "id": "funding",
+      "title": "Loan Funding",
+      "icon": "wallet",
+      "fields": [
+        { "id": "totalProjectCost", "label": "Total Project Cost (LKR)", "type": "auto", "required": true },
+        { "id": "loanRequested", "label": "Loan Amount Requested (LKR)", "type": "number", "required": true },
+        { "id": "ownContribution", "label": "Client's Own Contribution (LKR)", "type": "number" },
+        { "id": "fundingGap", "label": "Funding Gap (LKR)", "type": "auto", "required": true }
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Supporting Documents",
+      "icon": "folder",
+      "fields": [
+        { "id": "nicCopy", "label": "NIC Copy", "type": "file", "required": true },
+        { "id": "addressProof", "label": "Address Proof", "type": "file", "required": true },
+        { "id": "bankStatement", "label": "Bank Statement", "type": "file", "required": true },
+        { "id": "quotation", "label": "Quotation", "type": "file" },
+        { "id": "otherDocs", "label": "Other Documents", "type": "file" }
+      ]
+    },
+    {
+      "id": "declaration",
+      "title": "Client Declaration",
+      "icon": "pen",
+      "fields": [
+        { "id": "signature", "label": "Client Signature", "type": "signature", "required": true },
+        { "id": "declarationDate", "label": "Declaration Date", "type": "date", "required": true }
+      ]
+    },
+    {
+      "id": "employee",
+      "title": "Employee Details",
+      "icon": "user-check",
+      "fields": [
+        { "id": "employeeId", "label": "Employee ID", "type": "auto", "required": true },
+        { "id": "branch", "label": "Branch / Office", "type": "select", "required": true, "options": ["Colombo", "Gampaha", "Kandy", "Galle", "Jaffna", "Other"] },
+        { "id": "remarks", "label": "Employee Remarks", "type": "textarea" }
+      ]
+    }
+  ]
+}

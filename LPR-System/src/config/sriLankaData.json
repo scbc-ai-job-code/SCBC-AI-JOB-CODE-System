@@ -1,0 +1,91 @@
+{
+  "_comment": "// TODO: Replace with full GN data (14,022) from /src/config/gnDivisions.json when available",
+  "provinces": {
+    "Western": {
+      "districts": ["Colombo", "Gampaha", "Kalutara"]
+    },
+    "Central": {
+      "districts": ["Kandy", "Matale", "Nuwara Eliya"]
+    },
+    "Southern": {
+      "districts": ["Galle", "Matara", "Hambantota"]
+    },
+    "Northern": {
+      "districts": ["Jaffna", "Kilinochchi", "Mannar", "Vavuniya", "Mullaitivu"]
+    },
+    "Eastern": {
+      "districts": ["Trincomalee", "Batticaloa", "Ampara"]
+    },
+    "North Western": {
+      "districts": ["Kurunegala", "Puttalam"]
+    },
+    "North Central": {
+      "districts": ["Anuradhapura", "Polonnaruwa"]
+    },
+    "Uva": {
+      "districts": ["Badulla", "Monaragala"]
+    },
+    "Sabaragamuwa": {
+      "districts": ["Ratnapura", "Kegalle"]
+    }
+  },
+  "dsDivisions": {
+    "Colombo": ["Colombo", "Dehiwala", "Homagama", "Kaduwela", "Kesbewa", "Kotte", "Maharagama", "Moratuwa", "Padukka", "Ratmalana", "Seethawaka", "Thimbirigasyaya"],
+    "Gampaha": ["Attanagalla", "Biyagama", "Divulapitiya", "Dompe", "Gampaha", "Ja-Ela", "Katana", "Kelaniya", "Mahara", "Minuwangoda", "Mirigama", "Negombo", "Wattala"],
+    "Kalutara": ["Agalawatta", "Bandaragama", "Beruwala", "Bulathsinhala", "Dodangoda", "Horana", "Ingiriya", "Kalutara", "Madurawela", "Mathugama", "Millaniya", "Palindanuwara", "Panadura", "Walallavita"],
+    "Kandy": ["Akurana", "Delthota", "Doluwa", "Gangawata Korale", "Harispattuwa", "Hatharaliyadda", "Kandy", "Kundasale", "Medadumbara", "Minipe", "Panvila", "Pasbage Korale", "Pathadumbara", "Pathahewaheta", "Poojapitiya", "Thumpane", "Udadumbara", "Udapalatha", "Udunuwara", "Yatinuwara"],
+    "Matale": ["Ambanganga Korale", "Dambulla", "Galewela", "Laggala-Pallegama", "Matale", "Naula", "Pallepola", "Rattota", "Ukuwela", "Wilgamuwa", "Yatawatta"],
+    "Nuwara Eliya": ["Ambagamuwa", "Hanguranketha", "Kothmale", "Nuwara Eliya", "Walapane"],
+    "Galle": ["Akmeemana", "Ambalangoda", "Baddegama", "Balapitiya", "Benthota", "Bope-Poddala", "Elpitiya", "Galle", "Gonapinuwala", "Habaraduwa", "Hikkaduwa", "Imaduwa", "Karandeniya", "Nagoda", "Neluwa", "Niyagama", "Thawalama", "Welivitiya-Divithura", "Yakkalamulla"],
+    "Matara": ["Akuressa", "Athuraliya", "Devinuwara", "Dickwella", "Hakmana", "Kamburupitiya", "Kirinda Puhulwella", "Kotapola", "Malimbada", "Matara", "Mulatiyana", "Pasgoda", "Pitabeddara", "Thihagoda", "Weligama", "Welipitiya"],
+    "Hambantota": ["Ambalantota", "Angunakolapelessa", "Beliatta", "Hambantota", "Katuwana", "Lunugamvehera", "Okewela", "Sooriyawewa", "Tangalle", "Thissamaharama", "Walasmulla", "Weeraketiya"],
+    "Jaffna": ["Delft", "Island North", "Island South", "Jaffna", "Karainagar", "Nallur", "Thenmaradchi", "Vadamaradchi East", "Vadamaradchi North", "Vadamaradchi South-West", "Valikamam East", "Valikamam North", "Valikamam South", "Valikamam South-West", "Valikamam West"],
+    "Kilinochchi": ["Kandavalai", "Karachchi", "Pachchilaipalli", "Poonakary"],
+    "Mannar": ["Madhu", "Mannar", "Manthai West", "Musali", "Nanaddan"],
+    "Vavuniya": ["Vavuniya", "Vavuniya North", "Vavuniya South", "Vengalacheddikulam"],
+    "Mullaitivu": ["Manthai East", "Maritimepattu", "Oddusuddan", "Puthukudiyiruppu", "Thunukkai", "Welioya"],
+    "Trincomalee": ["Gomarankadawala", "Kantalai", "Kinniya", "Kuchchaveli", "Morawewa", "Muttur", "Padavi Sri Pura", "Seruvila", "Thambalagamuwa", "Trincomalee", "Verugal"],
+    "Batticaloa": ["Eravur Pattu", "Eravur Town", "Kattankudy", "Koralai Pattu", "Koralai Pattu Central", "Koralai Pattu North", "Koralai Pattu South", "Koralai Pattu West", "Manmunai North", "Manmunai Pattu", "Manmunai South and Eruvil Pattu", "Manmunai South West", "Manmunai West", "Porativu Pattu"],
+    "Ampara": ["Addalachchenai", "Akkaraipattu", "Alayadiwembu", "Ampara", "Damana", "Dehiattakandiya", "Irakkamam", "Kalmunai", "Karaitivu", "Lahugala", "Mahaoya", "Navithanveli", "Nintavur", "Padiyathalawa", "Pothuvil", "Sainthamaruthu", "Sammanthurai", "Thirukkovil", "Uhana"],
+    "Kurunegala": ["Alawwa", "Ambanpola", "Bamunakotuwa", "Bingiriya", "Ehetuwewa", "Galgamuwa", "Ganewatta", "Giribawa", "Ibbagamuwa", "Kobeigane", "Kotavehera", "Kuliyapitiya East", "Kuliyapitiya West", "Kurunegala", "Mahawa", "Mallawapitiya", "Maspotha", "Mawathagama", "Narammala", "Nikaweratiya", "Panduwasnuwara", "Pannala", "Polgahawela", "Polpithigama", "Rasnayakapura", "Rideegama", "Udubaddawa", "Wariyapola", "Weerambugedara"],
+    "Puttalam": ["Anamaduwa", "Arachchikattuwa", "Chilaw", "Dankotuwa", "Kalpitiya", "Karuwalagaswewa", "Madampe", "Mahakumbukkadawala", "Mahawewa", "Mundalama", "Nattandiya", "Nawagattegama", "Pallama", "Puttalam", "Vanathavilluwa", "Wennappuwa"],
+    "Anuradhapura": ["Anuradhapura", "Galenbindunuwewa", "Galnewa", "Horowpothana", "Ipalogama", "Kahatagasdigiliya", "Kebithigollewa", "Kekirawa", "Mahavilachchiya", "Medawachchiya", "Mihinthale", "Nachchadoowa", "Nochchiyagama", "Nuwaragam Palatha Central", "Nuwaragam Palatha East", "Padaviya", "Palagala", "Palugaswewa", "Rajanganaya", "Rambewa", "Thalawa", "Thambuttegama", "Thirappane"],
+    "Polonnaruwa": ["Dimbulagala", "Elahera", "Hingurakgoda", "Lankapura", "Medirigiriya", "Thamankaduwa", "Welikanda"],
+    "Badulla": ["Badulla", "Bandarawela", "Ella", "Haldummulla", "Hali-Ela", "Haputale", "Kandaketiya", "Lunugala", "Mahiyanganaya", "Meegahakivula", "Passara", "Rideemaliyadda", "Soranathota", "Uva Paranagama", "Welimada"],
+    "Monaragala": ["Badalkumbura", "Bibile", "Buttala", "Kataragama", "Madulla", "Medagama", "Monaragala", "Sevanagala", "Siyambalanduwa", "Thanamalwila", "Wellawaya"],
+    "Ratnapura": ["Ayagama", "Balangoda", "Eheliyagoda", "Elapatha", "Embilipitiya", "Godakawela", "Imbulpe", "Kahawatta", "Kalawana", "Kiriella", "Kolonna", "Kuruwita", "Nivithigala", "Opanayaka", "Pelmadulla", "Ratnapura", "Weligepola"],
+    "Kegalle": ["Aranayaka", "Bulathkohupitiya", "Dehiovita", "Deraniyagala", "Galigamuwa", "Kegalle", "Mawanella", "Rambukkana", "Ruwanwella", "Warakapola", "Yatiyantota"]
+  },
+  "gnDivisions": {
+    "Colombo": ["Fort", "Pettah", "Slave Island", "Maradana", "Borella", "Cinnamon Gardens", "Kollupitiya", "Bambalapitiya", "Wellawatte", "Kirulapone"],
+    "Dehiwala": ["Dehiwala East", "Dehiwala West", "Kalubowila", "Kohuwala", "Nedimala", "Attidiya North", "Attidiya South", "Mount Lavinia"],
+    "Homagama": ["Homagama North", "Homagama South", "Pitipana", "Mattegoda", "Kottawa", "Meegoda", "Godagama", "Panagoda"],
+    "Kaduwela": ["Kaduwela", "Malabe", "Battaramulla", "Thalawathugoda", "Athurugiriya", "Pelawatta", "Koswatta", "Hokandara"],
+    "Kesbewa": ["Kesbewa", "Boralesgamuwa", "Piliyandala", "Bokundara", "Makandana", "Polgasowita", "Kahathuduwa", "Madapatha"],
+    "Kotte": ["Kotte", "Nugegoda", "Rajagiriya", "Pagoda", "Pita Kotte", "Ethul Kotte", "Nawala", "Mirihana"],
+    "Maharagama": ["Maharagama", "Nawinna", "Werahera", "Godigamuwa", "Waththegedara", "Pannipitiya", "Depanama", "Pamunuwa"],
+    "Thimbirigasyaya": ["Thimbirigasyaya", "Havelock Town", "Narahenpita", "Kirula", "Pamankada East", "Pamankada West", "Milagiriya"],
+    "Negombo": ["Negombo North", "Negombo South", "Kochchikade", "Daluwakotuwa", "Kadolkele", "Periyamulla", "Kamachchode", "Pitipana"],
+    "Gampaha": ["Gampaha", "Yakkala", "Oruthota", "Miriswatta", "Aluthgama Bogamuwa", "Ihalagama", "Pahalagama", "Makewita"],
+    "Kalutara": ["Kalutara North", "Kalutara South", "Nagoda", "Katukurunda", "Palatota", "Waskaduwa", "Pothupitiya", "Ethagama"],
+    "Kandy": ["Kandy", "Peradeniya", "Katugastota", "Asgiriya", "Ampitiya", "Bahirawakanda", "Mulgampola", "Suduhumpola"],
+    "Matale": ["Matale", "Aluvihare", "Ukuwela", "Wariyapola", "Dullewa", "Palapathwela"],
+    "Nuwara Eliya": ["Nuwara Eliya", "Hawa Eliya", "Magastota", "Bambarakelle", "Kandapola", "Nanu Oya"],
+    "Galle": ["Galle Fort", "Unawatuna", "Magalle", "Katugoda", "Kaluwella", "Dangedara", "Wackwella", "Talpe"],
+    "Matara": ["Matara Fort", "Nupe", "Polhena", "Walgama", "Madiha", "Thudawa", "Pamburana"],
+    "Hambantota": ["Hambantota East", "Hambantota West", "Mirijjawila", "Siriwibopura", "Beralihela", "Bundala"],
+    "Jaffna": ["Jaffna Town", "Chundikuli", "Columbuthurai", "Passaiyoor", "Navanthurai", "Gurungar", "Koddady"],
+    "Vavuniya": ["Vavuniya Town", "Thandikulam", "Koomankulam", "Nelukkulam", "Pampaimadu", "Vairavapuliyankulam"],
+    "Trincomalee": ["Trincomalee Town", "Uppuveli", "Orr's Hill", "China Bay", "Kanniya", "Salli", "Nilaveli"],
+    "Batticaloa": ["Puliyanthivu", "Kallady", "Koolavady", "Navatkudah", "Mamangam", "Koddaimunai"],
+    "Ampara": ["Ampara Town", "Udayapura", "Senanayake Pura", "Paragahakele", "Kondawattawan", "Karangawa"],
+    "Kurunegala": ["Kurunegala Town", "Wehera", "Malkaduwawa", "Udawalpola", "Boyagane", "Wilgoda", "Yanthampalawa"],
+    "Puttalam": ["Puttalam Town", "Palaviya", "Madurankuliya", "Thillaiyadi", "Manalthivu", "Kalladiya"],
+    "Anuradhapura": ["Anuradhapura Town", "Mihinthale", "Nuwara Wewa", "Pujapitiya", "Shrawasthipura", "Kaluwila", "Malwathu Oya"],
+    "Polonnaruwa": ["Kaduruwela", "New Town", "Bendiwewa", "Gallella", "Parakrama Samudra", "Giritale"],
+    "Badulla": ["Badulla Town", "Kailagoda", "Hingurugamuwa", "Vineethagama", "Kendagolla", "Poonagala"],
+    "Monaragala": ["Monaragala Town", "Kumbukkana", "Maragala", "Sirigala", "Hulandawa", "Nakkala"],
+    "Ratnapura": ["Ratnapura Town", "Muwaagama", "Hidellana", "Angammana", "Pothgul Vihara", "Malwala", "Batugedara"],
+    "Kegalle": ["Kegalle Town", "Ranwala", "Meepitiya", "Molagoda", "Hettikanda", "Karandupona"]
+  }
+}
