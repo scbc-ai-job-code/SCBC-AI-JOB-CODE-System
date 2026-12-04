@@ -1,0 +1,177 @@
+[
+ {
+  "division": "Corporate Legal Division",
+  "code": "CRP",
+  "name": "Private Limited Company Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "CRG",
+  "name": "Guarantee Limited Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "CTR",
+  "name": "Corporate Tax Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "ITR",
+  "name": "Income Tax Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "VTR",
+  "name": "VAT Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "CUR",
+  "name": "Customs Registration"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "SEC",
+  "name": "Resolutions, Meeting & Coordination for Appointed Company"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "F15",
+  "name": "Form 15 Application"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "F20",
+  "name": "Form 20 Application"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "F13",
+  "name": "Form 13 Application"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "F03",
+  "name": "Form 03 Application"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "F06",
+  "name": "Form 06 Application"
+ },
+ {
+  "division": "Corporate Legal Division",
+  "code": "STR",
+  "name": "Share Transfer Application"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "CTFR",
+  "name": "Profit / Loss Report required Company"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "CTFN",
+  "name": "No operation Company"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "CTFV",
+  "name": "VAT Regd Company"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "CTFG",
+  "name": "Guarantee Limited Company"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "CTFS",
+  "name": "Association, Society & Committee"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "VTF",
+  "name": "VAT Filing"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "STF",
+  "name": "SSCL Filing"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "WTF",
+  "name": "WHT Filing"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFA",
+  "name": "Self Employed / Self Assessed"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFPP",
+  "name": "Emp Income with Business / Investment Income"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFP",
+  "name": "Emp Income only"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFB",
+  "name": "DS Office Regd Businesses"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFD",
+  "name": "All Company Directors"
+ },
+ {
+  "division": "Income Tax Division",
+  "code": "ITFC",
+  "name": "Government Staff, Pensioners, Senior Citizens, Nil Tax Payers"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "DFM",
+  "name": "Daily Finance & Monitoring"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "FSP",
+  "name": "Financial Statement Preparation"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "EAR",
+  "name": "External Audit Report"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "IAR",
+  "name": "Internal Audit Report"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "SAR",
+  "name": "Society Audit Report"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "VPR",
+  "name": "Visa Purpose Report"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "LPL",
+  "name": "Loan Proposal"
+ },
+ {
+  "division": "Accounts & Assurance Division",
+  "code": "LPR",
+  "name": "Loan Purpose Report"
+ }
+]
