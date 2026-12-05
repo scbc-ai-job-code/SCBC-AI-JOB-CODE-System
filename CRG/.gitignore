@@ -1,0 +1,8 @@
+﻿.env
+.env.*
+!.env.example
+.firebaserc
+node_modules/
+dist/
+*.log
+serviceAccount*.json

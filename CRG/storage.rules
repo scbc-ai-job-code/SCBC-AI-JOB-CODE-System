@@ -1,0 +1,65 @@
+rules_version = '2';
+// Files live at crg/{applicationId}/{documentType}/{fileName}.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return signedIn()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && (!('active' in userData()) || userData().active != false);
+    }
+
+    function roleOf() {
+      return userData().role;
+    }
+
+    function application(appId) {
+      return firestore.get(/databases/(default)/documents/crg_applications/$(appId)).data;
+    }
+
+    function isOwnerOf(appId) {
+      return isActiveUser()
+        && roleOf() == 'staff'
+        && application(appId).createdBy == request.auth.uid;
+    }
+
+    function validDocType(docType) {
+      return docType in [
+        'nicPassport',
+        'form5',
+        'form18',
+        'form19',
+        'aoa',
+        'nameApproval'
+      ];
+    }
+
+    function validFile() {
+      return request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|image/jpeg|image/png');
+    }
+
+    match /crg/{appId}/{docType}/{fileName} {
+      allow read: if isActiveUser()
+        && (roleOf() == 'admin' || isOwnerOf(appId));
+
+      allow create, update: if isOwnerOf(appId)
+        && validDocType(docType)
+        && application(appId).status in ['Draft', 'Correction Required']
+        && validFile();
+
+      allow delete: if isOwnerOf(appId)
+        && validDocType(docType)
+        && application(appId).status in ['Draft', 'Correction Required'];
+    }
+  }
+}

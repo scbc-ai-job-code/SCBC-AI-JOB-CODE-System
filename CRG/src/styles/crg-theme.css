@@ -1,0 +1,148 @@
+/* SCBC / CRP-aligned dark theme overrides for Bootstrap 5.3 (data-bs-theme="dark").
+   Loaded only by the standalone dev harness (src/main.jsx); src/modules/crg/ uses pure Bootstrap 5 classes
+   so it inherits the Unified 35-Module Portal theme automatically when integrated. */
+
+:root,
+[data-bs-theme="dark"] {
+  --crg-bg: #0b0f19;
+  --crg-panel: #111827;
+  --crg-panel-elevated: #151d2b;
+  --crg-gold: #eab308;
+  --crg-emerald: #10b981;
+  --crg-cyan: #22d3ee;
+  --crg-line: rgba(148, 163, 184, 0.18);
+  --crg-grid: rgba(148, 163, 184, 0.06);
+
+  --bs-body-bg: #0b0f19;
+  --bs-body-color: #f1f5f9;
+  --bs-secondary-color: #94a3b8;
+  --bs-tertiary-bg: #111827;
+  --bs-border-color: rgba(148, 163, 184, 0.18);
+  --bs-card-bg: rgba(17, 24, 39, 0.86);
+  --bs-card-cap-bg: rgba(21, 29, 43, 0.9);
+  --bs-link-color: #38bdf8;
+  --bs-link-hover-color: #eab308;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 500px at 88% -10%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(700px 420px at -5% 12%, rgba(234, 179, 8, 0.09), transparent 60%),
+    linear-gradient(var(--crg-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--crg-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--crg-bg);
+  background-attachment: fixed;
+}
+
+/* Shell navbar & sidebar */
+.crg-topbar {
+  background: rgba(11, 15, 25, 0.88) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--crg-line);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.crg-sidebar {
+  background: rgba(11, 15, 25, 0.72) !important;
+  backdrop-filter: blur(14px);
+  border-right: 1px solid var(--crg-line) !important;
+}
+
+.crg-sidebar .nav-link {
+  color: #94a3b8;
+  border-radius: 0.65rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.crg-sidebar .nav-link:hover {
+  color: #f8fafc;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.crg-sidebar .nav-link.active {
+  background: rgba(234, 179, 8, 0.12);
+  color: #fde047;
+  border-left: 3px solid var(--crg-gold);
+}
+
+/* Glass cards & KPI elevation */
+.card {
+  background: var(--bs-card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--crg-line);
+  border-radius: 0.9rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.card-header {
+  background: var(--bs-card-cap-bg);
+  border-bottom: 1px solid var(--crg-line);
+}
+
+.card-footer {
+  background: rgba(15, 23, 42, 0.65);
+  border-top: 1px solid var(--crg-line);
+}
+
+.display-6 {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(148, 163, 184, 0.06);
+  --bs-table-border-color: var(--crg-line);
+}
+
+.table thead th {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom-width: 1px;
+}
+
+/* Forms & step pills */
+.form-control,
+.form-select {
+  background-color: rgba(11, 15, 25, 0.75);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(11, 15, 25, 0.9);
+  border-color: var(--crg-emerald);
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.2);
+}
+
+.nav-pills .nav-link {
+  color: #94a3b8;
+  border-radius: 0.65rem;
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  color: #0b0f19;
+  font-weight: 600;
+}
+
+.progress {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--crg-gold), var(--crg-emerald));
+}
+
+.list-group-item {
+  background: transparent;
+  border-color: var(--crg-line);
+}

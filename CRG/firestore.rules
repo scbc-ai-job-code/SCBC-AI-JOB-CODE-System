@@ -1,0 +1,232 @@
+rules_version = '2';
+// CRG module rules. MERGE these blocks into your existing firestore.rules (keep the rules of your other modules).
+// Roles live in users/{uid}.role = 'staff' | 'admin'. Only the Admin SDK / console may write users documents.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc(uid) { return get(/databases/$(database)/documents/users/$(uid)); }
+    function isActiveUser(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && userDoc(uid).data.get('active', true) != false;
+    }
+    function roleOf(uid) { return userDoc(uid).data.get('role', null); }
+    function isStaff() { return signedIn() && isActiveUser(request.auth.uid) && roleOf(request.auth.uid) == 'staff'; }
+    function isAdmin() { return signedIn() && isActiveUser(request.auth.uid) && roleOf(request.auth.uid) == 'admin'; }
+    function nonEmpty(v) { return v is string && v.trim().size() > 0; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /counters/{counterId} {
+      allow read: if isStaff();
+      allow create: if isStaff()
+        && counterId.matches('crg_[0-9]{4}')
+        && request.resource.data.value == 1;
+      allow update: if isStaff()
+        && counterId.matches('crg_[0-9]{4}')
+        && request.resource.data.value == resource.data.value + 1;
+    }
+
+    match /crg_applications/{appId} {
+
+      function isOwner() {
+        return isStaff() && resource.data.createdBy == request.auth.uid;
+      }
+
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      function stamped() {
+        return request.resource.data.updatedAt == request.time
+          && request.resource.data.updatedBy == request.auth.uid;
+      }
+
+      function move(fromStatus, toStatus) {
+        return resource.data.status == fromStatus
+          && request.resource.data.status == toStatus;
+      }
+
+      allow read: if isAdmin() || isOwner();
+
+      allow create: if isStaff()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'Draft'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid
+        && nonEmpty(request.resource.data.refNo)
+        && request.resource.data.keys().hasOnly([
+          'refNo', 'status', 'createdBy', 'createdByName',
+          'createdAt', 'updatedAt', 'updatedBy',
+          'client', 'company', 'members', 'directors',
+          'secretary', 'beneficialOwners', 'documents',
+          'fees', 'payment'
+        ]);
+
+      function staffEdits() {
+        return isOwner()
+          && resource.data.status in ['Draft', 'Correction Required']
+          && request.resource.data.status in [
+            resource.data.status, 'Pending Verification'
+          ]
+          && changed().hasOnly([
+            'client', 'company', 'members', 'directors',
+            'secretary', 'beneficialOwners', 'documents',
+            'fees', 'payment', 'status', 'submittedAt',
+            'updatedAt', 'updatedBy'
+          ])
+          && stamped()
+          && (
+            (
+              request.resource.data.status == resource.data.status
+              && !changed().hasAny(['submittedAt'])
+            )
+            || (
+              request.resource.data.status == 'Pending Verification'
+              && request.resource.data.submittedAt == request.time
+              && request.resource.data.members.size() >= 1
+              && request.resource.data.directors.size() >= 1
+              && request.resource.data.beneficialOwners.size() >= 1
+              && request.resource.data.documents.keys().hasAll([
+                'nicPassport', 'form5', 'form18',
+                'form19', 'aoa', 'nameApproval'
+              ])
+              && request.resource.data.documents.nicPassport.size() >= 1
+              && request.resource.data.documents.form5.size() >= 1
+              && request.resource.data.documents.form18.size() >= 1
+              && request.resource.data.documents.form19.size() >= 1
+              && request.resource.data.documents.aoa.size() >= 1
+              && request.resource.data.documents.nameApproval.size() >= 1
+            )
+          );
+      }
+
+      function staffPayment() {
+        return isOwner()
+          && resource.data.status != 'Completed'
+          && changed().hasOnly(['payment', 'updatedAt', 'updatedBy'])
+          && stamped();
+      }
+
+      function staffTracking() {
+        return isOwner() && stamped() && (
+          (
+            move('Ready for eROC Submission', 'Submitted to eROC')
+            && nonEmpty(request.resource.data.erocReferenceNo)
+            && nonEmpty(request.resource.data.erocSubmittedDate)
+            && changed().hasOnly([
+              'status', 'erocReferenceNo', 'erocSubmittedDate',
+              'updatedAt', 'updatedBy'
+            ])
+          )
+          || (
+            move('Submitted to eROC', 'Pending BO Submission')
+            && nonEmpty(request.resource.data.companyRegNo)
+            && changed().hasOnly([
+              'status', 'companyRegNo', 'updatedAt', 'updatedBy'
+            ])
+          )
+          || (
+            move('Pending BO Submission', 'Completed')
+            && nonEmpty(request.resource.data.boReferenceNo)
+            && nonEmpty(request.resource.data.boSubmittedDate)
+            && changed().hasOnly([
+              'status', 'boReferenceNo', 'boSubmittedDate',
+              'updatedAt', 'updatedBy'
+            ])
+          )
+        );
+      }
+
+      function adminReview() {
+        return isAdmin()
+          && resource.data.status == 'Pending Verification'
+          && stamped()
+          && changed().hasOnly([
+            'status', 'correctionRemarks', 'verifiedBy',
+            'verifiedByName', 'verifiedAt', 'updatedAt', 'updatedBy'
+          ])
+          && request.resource.data.verifiedBy == request.auth.uid
+          && request.resource.data.verifiedAt == request.time
+          && (
+            (
+              request.resource.data.status == 'Correction Required'
+              && nonEmpty(request.resource.data.correctionRemarks)
+            )
+            || request.resource.data.status == 'Ready for eROC Submission'
+          );
+      }
+
+      allow update: if staffEdits()
+        || staffPayment()
+        || staffTracking()
+        || adminReview();
+
+      allow delete: if isOwner() && resource.data.status == 'Draft';
+
+      // Append-only history. Every entry must match a real parent status change.
+      match /history/{historyId} {
+
+        function parentNow() {
+          return get(
+            /databases/$(database)/documents/crg_applications/$(appId)
+          ).data;
+        }
+
+        function parentAfter() {
+          return getAfter(
+            /databases/$(database)/documents/crg_applications/$(appId)
+          ).data;
+        }
+
+        function validHistoryEntry() {
+          let appPath = /databases/$(database)/documents/crg_applications/$(appId);
+
+          return request.resource.data.keys().hasOnly([
+              'from', 'to', 'note', 'by', 'byName', 'byRole', 'at'
+            ])
+            && request.resource.data.by == request.auth.uid
+            && request.resource.data.byRole == roleOf(request.auth.uid)
+            && request.resource.data.at == request.time
+            && request.resource.data.to is string
+            && parentAfter().updatedBy == request.auth.uid
+            && parentAfter().updatedAt == request.time
+            && (
+              (
+                !exists(appPath)
+                && isStaff()
+                && request.resource.data.from == null
+                && request.resource.data.to == 'Draft'
+                && parentAfter().status == 'Draft'
+                && parentAfter().createdBy == request.auth.uid
+              )
+              ||
+              (
+                exists(appPath)
+                && request.resource.data.from is string
+                && request.resource.data.to != request.resource.data.from
+                && parentNow().status == request.resource.data.from
+                && parentAfter().status == request.resource.data.to
+                && parentAfter().createdBy == parentNow().createdBy
+                && (
+                  (isStaff() && parentNow().createdBy == request.auth.uid)
+                  || isAdmin()
+                )
+              )
+            );
+        }
+
+        allow read: if isAdmin()
+          || (isStaff() && parentNow().createdBy == request.auth.uid);
+
+        allow create: if signedIn() && validHistoryEntry();
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}
